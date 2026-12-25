@@ -37,7 +37,7 @@
 
       /* ───────────────────────── constants ───────────────────────── */
       const W = 1080, H = 1570;                 // logical stage
-      const CW = 6.9, CH = 11.7;                // ASCII cell size
+      const CW = 7.4, CH = 12.0;                // ASCII cell size
       const COLS = Math.ceil(W / CW), ROWS = Math.ceil(H / CH);
       const TOTAL = 20.8;                       // loop length (s)
       const MONO = "'JetBrains Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace";
@@ -88,11 +88,8 @@
       }
       addEventListener('resize', resize); resize();
 
-      /* ───────────────────────── ASCII ramp ───────────────────────── */
-      const LV = [
-        ' ', '.\'', ':-', '=i', 'l7jz[]', '1tuwnLJ', 'LJYwun{}',
-        'IkhaXoC', 'XCZdbkoh', 'O0Q&$d', '@#MWB8%'
-      ];
+      /* ───────────────────────── bouquet word ───────────────────────── */
+      const WORD = 'Jaya';
 
       /* ───────────────────────── stars ───────────────────────── */
       const stars = [];
@@ -139,33 +136,35 @@
 
       /* ───────────────────────── bouquet of roses ───────────────────────── */
       const LAYERS = [
-        { r: 1.00, m: 5, a: .085, ph: .0 }, { r: .87, m: 5, a: .09, ph: .9 },
-        { r: .74, m: 5, a: .09, ph: 1.8 }, { r: .61, m: 4, a: .08, ph: 2.6 },
-        { r: .48, m: 4, a: .07, ph: 3.4 }, { r: .35, m: 3, a: .07, ph: 4.2 },
-        { r: .22, m: 3, a: .06, ph: 5.0 }
+        { r: 1.00, m: 5, a: .09, ph: .0 }, { r: .86, m: 5, a: .095, ph: .9 },
+        { r: .73, m: 5, a: .09, ph: 1.8 }, { r: .60, m: 4, a: .085, ph: 2.6 },
+        { r: .47, m: 4, a: .075, ph: 3.4 }, { r: .34, m: 3, a: .07, ph: 4.2 },
+        { r: .21, m: 3, a: .06, ph: 5.0 }
       ];
 
-      // 7 roses arranged back-to-front in a lush bouquet dome
+      // 8 well-spaced roses arranged back-to-front in a romantic dome bouquet
       const ROSES = [
-        { x: 458, y: 505, r: 96, delay: 1.55, tint: 0.0, rot: -.18 },
-        { x: 626, y: 510, r: 94, delay: 1.75, tint: 0.25, rot: .20 },
-        { x: 372, y: 615, r: 104, delay: 1.35, tint: 0.15, rot: -.25 },
-        { x: 708, y: 612, r: 102, delay: 1.45, tint: 0.3, rot: .24 },
-        { x: 432, y: 728, r: 98, delay: 1.85, tint: 0.2, rot: -.14 },
-        { x: 650, y: 726, r: 98, delay: 1.95, tint: 0.1, rot: .15 },
-        { x: 540, y: 618, r: 132, delay: 0.95, tint: 0.4, rot: .0 }   // center hero rose
+        { x: 540, y: 446, r: 80, delay: 1.60, tint: 0.30, rot: .02 },  // crown top
+        { x: 406, y: 492, r: 78, delay: 1.45, tint: 0.12, rot: -.22 }, // upper-left
+        { x: 674, y: 492, r: 78, delay: 1.50, tint: 0.28, rot: .22 },  // upper-right
+        { x: 344, y: 604, r: 86, delay: 1.30, tint: 0.20, rot: -.26 }, // mid-left
+        { x: 736, y: 604, r: 86, delay: 1.35, tint: 0.08, rot: .26 },  // mid-right
+        { x: 422, y: 710, r: 84, delay: 1.75, tint: 0.16, rot: -.14 }, // lower-left
+        { x: 658, y: 710, r: 84, delay: 1.80, tint: 0.24, rot: .14 },  // lower-right
+        { x: 540, y: 594, r: 120, delay: 0.90, tint: 0.45, rot: .0 }   // center hero rose
       ];
 
-      // Dainty filler blossoms / buds tucked around the bouquet
+      // Delicate baby's-breath sprigs tucked around the bouquet edge
       const BUDS = [
-        { x: 540, y: 454, r: 12, d: 2.2 }, { x: 342, y: 540, r: 11, d: 2.3 },
-        { x: 742, y: 538, r: 11, d: 2.4 }, { x: 332, y: 695, r: 10, d: 2.5 },
-        { x: 750, y: 692, r: 10, d: 2.6 }, { x: 540, y: 775, r: 11, d: 2.5 }
+        { x: 472, y: 426, d: 2.15 }, { x: 608, y: 426, d: 2.20 },
+        { x: 346, y: 518, d: 2.25 }, { x: 734, y: 518, d: 2.30 },
+        { x: 292, y: 668, d: 2.35 }, { x: 788, y: 668, d: 2.40 },
+        { x: 482, y: 766, d: 2.45 }, { x: 598, y: 766, d: 2.50 }
       ];
 
       function petalPath(c, k, rk, t, seed) {
         const L = LAYERS[k];
-        const ph = L.ph + seed + .2 * Math.sin(t * .45 + k * 1.3 + seed) + t * .03 * (k % 2 ? -1 : 1);
+        const ph = L.ph + seed + .18 * Math.sin(t * .45 + k * 1.3 + seed) + t * .03 * (k % 2 ? -1 : 1);
         const ox = Math.cos(ph) * rk * .06, oy = Math.sin(ph) * rk * .06;
         c.beginPath();
         for (let i = 0; i <= 76; i++) {
@@ -183,10 +182,16 @@
         if (bud <= 0) return;
 
         c.save();
-        c.translate(rose.x + sway * 16, rose.y + (1 - eo3(bloom)) * 28);
+        c.translate(rose.x + sway * 15, rose.y + (1 - eo3(bloom)) * 26);
         c.rotate(rose.rot + sway * .04);
-        c.scale(1.03, .88 + .6 * Math.pow(1 - bloom, 1.4));
+        c.scale(1.03, .88 + .58 * Math.pow(1 - bloom, 1.4));
         c.globalAlpha = bud;
+
+        // Soft dark halo so each rose separates cleanly from neighbors
+        const halo = c.createRadialGradient(0, 0, rose.r * .45, 0, 0, rose.r * 1.15);
+        halo.addColorStop(0, 'rgba(12,2,6,.85)');
+        halo.addColorStop(1, 'rgba(12,2,6,0)');
+        c.fillStyle = halo; c.beginPath(); c.arc(0, 0, rose.r * 1.15, 0, 7); c.fill();
 
         const tShift = rose.tint;
         for (let k = 0; k < LAYERS.length; k++) {
@@ -195,18 +200,18 @@
           petalPath(c, k, rk, T, rose.x * .02);
 
           const f = c.createLinearGradient(-rk, -rk, rk, rk), q = k / 6;
-          f.addColorStop(0, rgb(lerp(132, 188, q) + tShift * 22, lerp(16, 40, q) + tShift * 14, lerp(30, 56, q) + tShift * 18));
-          f.addColorStop(1, rgb(lerp(56, 98, q), lerp(6, 12, q), lerp(14, 24, q)));
+          f.addColorStop(0, rgb(lerp(95, 198, q) + tShift * 26, lerp(10, 42, q) + tShift * 18, lerp(24, 62, q) + tShift * 22));
+          f.addColorStop(1, rgb(lerp(28, 72, q), lerp(3, 10, q), lerp(10, 22, q)));
           c.fillStyle = f; c.fill();
 
           const s = c.createLinearGradient(-rk, -rk, rk, rk);
-          s.addColorStop(0, 'rgb(255,235,238)');
-          s.addColorStop(.5, rgb(255, 118 + tShift * 35, 138 + tShift * 30));
-          s.addColorStop(1, 'rgb(190,34,54)');
-          c.lineWidth = 5.4; c.strokeStyle = s; c.lineJoin = 'round'; c.stroke();
+          s.addColorStop(0, 'rgb(255,238,242)');
+          s.addColorStop(.45, rgb(255, 112 + tShift * 40, 140 + tShift * 34));
+          s.addColorStop(1, 'rgb(185,28,54)');
+          c.lineWidth = 7.0; c.strokeStyle = s; c.lineJoin = 'round'; c.stroke();
         }
 
-        // inner spiral
+        // Luminous inner spiral
         const loc2 = eo3(clamp(bloom * 1.25));
         c.beginPath();
         for (let i = 0; i <= 96; i++) {
@@ -215,11 +220,11 @@
           const x = Math.cos(a) * rr * (.4 + .6 * loc2), y = Math.sin(a) * rr * (.4 + .6 * loc2);
           i ? c.lineTo(x, y) : c.moveTo(x, y);
         }
-        c.lineWidth = 3.2; c.strokeStyle = 'rgba(255,195,205,.92)'; c.stroke();
+        c.lineWidth = 4.2; c.strokeStyle = 'rgba(255,212,222,.96)'; c.stroke();
 
-        const cg = c.createRadialGradient(4, 6, 0, 4, 6, 14);
-        cg.addColorStop(0, 'rgba(255,75,90,1)'); cg.addColorStop(1, 'rgba(255,75,90,0)');
-        c.fillStyle = cg; c.beginPath(); c.arc(4, 6, 14, 0, 7); c.fill();
+        const cg = c.createRadialGradient(4, 6, 0, 4, 6, 16);
+        cg.addColorStop(0, 'rgba(255,95,112,1)'); cg.addColorStop(1, 'rgba(255,75,90,0)');
+        c.fillStyle = cg; c.beginPath(); c.arc(4, 6, 16, 0, 7); c.fill();
         c.restore();
       }
 
@@ -229,127 +234,173 @@
         const leafGrow = eo3((T - .95) / 1.25);
         const sway = Math.sin(T * .8) * sstep(3.2, 4.6, T);
 
-        // 1. Back wrapping paper collar (behind stems & flowers)
+        // 1. Soft pleated champagne-rose back collar behind the bouquet dome
         if (wrapGrow > .02) {
           c.save();
           c.globalAlpha = wrapGrow;
-          const bg = c.createLinearGradient(0, 610, 0, 1020);
-          bg.addColorStop(0, rgb(125, 92, 66));
-          bg.addColorStop(.55, rgb(88, 60, 46));
-          bg.addColorStop(1, rgb(54, 34, 32));
-          poly(c, [[540, 565], [765, 675], [640, 1025], [440, 1025], [315, 675]], bg);
+          const bg = c.createLinearGradient(0, 430, 0, 990);
+          bg.addColorStop(0, rgb(168, 128, 126));
+          bg.addColorStop(.5, rgb(108, 72, 78));
+          bg.addColorStop(1, rgb(52, 32, 40));
 
-          c.lineWidth = 6; c.strokeStyle = gold(.82, .6); c.lineJoin = 'round';
           c.beginPath();
-          c.moveTo(315, 675); c.lineTo(540, 565); c.lineTo(765, 675);
+          c.moveTo(286, 650);
+          c.quadraticCurveTo(335, 485, 442, 452);
+          c.quadraticCurveTo(540, 395, 638, 452);
+          c.quadraticCurveTo(745, 485, 794, 650);
+          c.quadraticCurveTo(690, 865, 610, 995);
+          c.lineTo(470, 995);
+          c.quadraticCurveTo(390, 865, 286, 650);
+          c.closePath();
+          c.fillStyle = bg; c.fill();
+
+          // Delicate golden rim along the scalloped back tissue
+          c.lineWidth = 6.5; c.strokeStyle = gold(.9, .8); c.lineJoin = 'round';
+          c.beginPath();
+          c.moveTo(286, 650);
+          c.quadraticCurveTo(335, 485, 442, 452);
+          c.quadraticCurveTo(540, 395, 638, 452);
+          c.quadraticCurveTo(745, 485, 794, 650);
           c.stroke();
           c.restore();
         }
 
-        // 2. Stems fanning into the tied waist and out at the bottom
+        // 2. Green stems converging smoothly through the ribbon waist
         if (stemGrow > .02) {
           c.save();
           c.lineCap = 'round';
           for (const r of ROSES) {
-            const topX = lerp(540, r.x, stemGrow), topY = lerp(1010, r.y + 18, stemGrow);
-            const botX = 540 + (r.x - 540) * .16, botY = lerp(1025, 1295, stemGrow);
-            const g = c.createLinearGradient(0, 1295, 0, 640);
-            g.addColorStop(0, 'rgba(42,135,82,0)');
-            g.addColorStop(.2, 'rgba(52,155,96,.92)');
-            g.addColorStop(1, 'rgba(92,215,138,.95)');
+            const topX = lerp(540, r.x, stemGrow), topY = lerp(990, r.y + 18, stemGrow);
+            const botX = 540 + (r.x - 540) * .13, botY = lerp(1010, 1275, stemGrow);
+            const g = c.createLinearGradient(0, 1275, 0, 580);
+            g.addColorStop(0, 'rgba(38,132,78,0)');
+            g.addColorStop(.18, 'rgba(54,165,102,.95)');
+            g.addColorStop(1, 'rgba(110,230,152,.98)');
             c.beginPath();
             c.moveTo(botX, botY);
-            c.quadraticCurveTo(540, 1010, topX, topY);
-            c.lineWidth = 7; c.strokeStyle = g; c.stroke();
+            c.quadraticCurveTo(540, 985, topX, topY);
+            c.lineWidth = 7.5; c.strokeStyle = g; c.stroke();
           }
           c.restore();
         }
 
-        // 3. Foliage leaves framing the bouquet
+        // 3. Sculpted rose foliage framing the dome
         if (leafGrow > .02) {
-          const lf = ['rgb(20,90,54)', 'rgb(44,142,86)'], lr = 'rgba(105,220,150,.85)';
-          leaf(c, 455, 760, 265, 645, 56, leafGrow, lf, lr);
-          leaf(c, 625, 760, 815, 645, 56, leafGrow, lf, lr);
-          leaf(c, 480, 640, 320, 495, 48, leafGrow, lf, lr);
-          leaf(c, 600, 640, 760, 495, 48, leafGrow, lf, lr);
-          leaf(c, 520, 560, 485, 405, 42, leafGrow, lf, lr);
-          leaf(c, 560, 560, 595, 405, 42, leafGrow, lf, lr);
-          leaf(c, 470, 800, 315, 785, 46, leafGrow, lf, lr);
-          leaf(c, 610, 800, 765, 785, 46, leafGrow, lf, lr);
+          const lf = ['rgb(18,96,58)', 'rgb(48,158,96)'], lr = 'rgba(128,238,172,.9)';
+          leaf(c, 450, 745, 250, 625, 54, leafGrow, lf, lr);
+          leaf(c, 630, 745, 830, 625, 54, leafGrow, lf, lr);
+          leaf(c, 465, 615, 285, 485, 46, leafGrow, lf, lr);
+          leaf(c, 615, 615, 795, 485, 46, leafGrow, lf, lr);
+          leaf(c, 505, 520, 445, 368, 40, leafGrow, lf, lr);
+          leaf(c, 575, 520, 635, 368, 40, leafGrow, lf, lr);
+          leaf(c, 470, 775, 305, 765, 44, leafGrow, lf, lr);
+          leaf(c, 610, 775, 775, 765, 44, leafGrow, lf, lr);
         }
 
         // 4. Roses (back-to-front)
         for (const rose of ROSES) drawSingleRose(c, rose, T, sway);
 
-        // 5. Tiny shimmering buds / baby's breath
-        for (const b of BUDS) {
+        // 5. Dainty baby's-breath clusters (3 pearly blossoms per sprig)
+        for (let bi = 0; bi < BUDS.length; bi++) {
+          const b = BUDS[bi];
           const bp = sstep(b.d, b.d + .7, T);
           if (bp <= 0) continue;
-          const bx = b.x + sway * 12, by = b.y;
-          const bg = c.createRadialGradient(bx, by, 0, bx, by, b.r * 1.4 * bp);
-          bg.addColorStop(0, 'rgba(255,240,244,.95)');
-          bg.addColorStop(.55, 'rgba(255,175,195,.65)');
-          bg.addColorStop(1, 'rgba(255,140,170,0)');
-          c.fillStyle = bg; c.beginPath(); c.arc(bx, by, b.r * 1.4 * bp, 0, 7); c.fill();
+          const bx = b.x + sway * 11, by = b.y;
+          for (const [ox, oy, rr] of [[0, 0, 10], [-11, 8, 8], [10, 9, 8]]) {
+            const px = bx + ox, py = by + oy;
+            const bg = c.createRadialGradient(px, py, 0, px, py, rr * 1.45 * bp);
+            bg.addColorStop(0, 'rgba(255,248,250,.98)');
+            bg.addColorStop(.55, 'rgba(255,195,212,.72)');
+            bg.addColorStop(1, 'rgba(255,150,180,0)');
+            c.fillStyle = bg; c.beginPath(); c.arc(px, py, rr * 1.45 * bp, 0, 7); c.fill();
+          }
         }
 
-        // 6. Front bouquet cone wrap + silk ribbon bow
+        // 6. Curved, pleated pearl-champagne front wrap + silk satin bow
         if (wrapGrow > .02) {
           c.save();
           c.globalAlpha = wrapGrow;
 
-          // Left front fold
-          const fl = c.createLinearGradient(315, 710, 580, 1270);
-          fl.addColorStop(0, rgb(185, 148, 108));
-          fl.addColorStop(1, rgb(105, 78, 54));
-          poly(c, [[315, 675], [565, 965], [565, 1260], [505, 1260], [455, 995]], fl);
-
-          // Right front fold (overlapping)
-          const fr = c.createLinearGradient(765, 710, 500, 1270);
-          fr.addColorStop(0, rgb(218, 178, 130));
-          fr.addColorStop(1, rgb(128, 94, 64));
-          poly(c, [[765, 675], [625, 995], [575, 1260], [495, 1260], [455, 965]], fr);
-
-          // Crisp golden edges on wrap folds
-          c.lineWidth = 6.5; c.strokeStyle = gold(.92, 1); c.lineCap = 'round'; c.lineJoin = 'round';
+          // Left curved wrap fold
+          const fl = c.createLinearGradient(295, 670, 560, 1230);
+          fl.addColorStop(0, rgb(222, 186, 168));
+          fl.addColorStop(.6, rgb(156, 114, 104));
+          fl.addColorStop(1, rgb(88, 58, 58));
           c.beginPath();
-          c.moveTo(315, 675); c.lineTo(455, 995); c.lineTo(505, 1260);
-          c.moveTo(765, 675); c.lineTo(625, 995); c.lineTo(575, 1260);
-          c.moveTo(315, 675); c.lineTo(455, 835); c.lineTo(540, 895); c.lineTo(625, 835); c.lineTo(765, 675);
+          c.moveTo(290, 660);
+          c.quadraticCurveTo(425, 795, 558, 925);
+          c.quadraticCurveTo(548, 1085, 556, 1230);
+          c.lineTo(506, 1230);
+          c.quadraticCurveTo(475, 1070, 456, 975);
+          c.quadraticCurveTo(375, 835, 290, 660);
+          c.closePath();
+          c.fillStyle = fl; c.fill();
+
+          // Right overlapping curved wrap fold
+          const fr = c.createLinearGradient(790, 670, 520, 1230);
+          fr.addColorStop(0, rgb(245, 212, 192));
+          fr.addColorStop(.6, rgb(180, 134, 120));
+          fr.addColorStop(1, rgb(104, 68, 66));
+          c.beginPath();
+          c.moveTo(790, 660);
+          c.quadraticCurveTo(705, 835, 624, 975);
+          c.quadraticCurveTo(605, 1070, 574, 1230);
+          c.lineTo(508, 1230);
+          c.quadraticCurveTo(525, 1065, 456, 925);
+          c.quadraticCurveTo(615, 795, 790, 660);
+          c.closePath();
+          c.fillStyle = fr; c.fill();
+
+          // Luminous golden-champagne fold piping
+          c.lineWidth = 6.5; c.strokeStyle = gold(.94, 1); c.lineCap = 'round'; c.lineJoin = 'round';
+          c.beginPath();
+          c.moveTo(290, 660); c.quadraticCurveTo(375, 835, 456, 975); c.quadraticCurveTo(475, 1070, 506, 1230);
+          c.moveTo(790, 660); c.quadraticCurveTo(705, 835, 624, 975); c.quadraticCurveTo(605, 1070, 574, 1230);
+          c.moveTo(290, 660); c.quadraticCurveTo(425, 795, 540, 885); c.quadraticCurveTo(655, 795, 790, 660);
           c.stroke();
 
-          // Crimson silk ribbon wrap + bow at waist (y = 995)
+          // Subtle inner pleat lines for silky fabric texture
+          c.lineWidth = 3.5; c.strokeStyle = 'rgba(255,228,212,.55)';
+          c.beginPath();
+          c.moveTo(350, 745); c.quadraticCurveTo(430, 855, 480, 965);
+          c.moveTo(730, 745); c.quadraticCurveTo(650, 855, 600, 965);
+          c.stroke();
+
+          // Sculpted ruby-satin ribbon wrap & bow at waist (y = 975)
           const rb = sstep(.55, 1.35, T);
           if (rb > 0) {
             c.globalAlpha = wrapGrow * rb;
-            // waist band
-            c.fillStyle = rgb(220, 38, 62);
-            c.fillRect(450, 982, 180, 26);
-            c.strokeStyle = gold(.85, .8); c.lineWidth = 3;
-            c.strokeRect(450, 982, 180, 26);
+            // Ribbon waist band
+            const rg = c.createLinearGradient(448, 962, 632, 992);
+            rg.addColorStop(0, rgb(180, 24, 52));
+            rg.addColorStop(.5, rgb(245, 58, 86));
+            rg.addColorStop(1, rgb(180, 24, 52));
+            c.fillStyle = rg;
+            c.fillRect(450, 962, 180, 28);
+            c.strokeStyle = gold(.9, .8); c.lineWidth = 3.5;
+            c.strokeRect(450, 962, 180, 28);
 
-            // left & right bow loops
-            c.fillStyle = rgb(235, 48, 74);
-            c.strokeStyle = rgb(255, 175, 185); c.lineWidth = 4;
+            // Flowing S-curved ribbon tails
             for (const dir of [-1, 1]) {
               c.beginPath();
-              c.moveTo(540, 995);
-              c.bezierCurveTo(540 + dir * 48, 948, 540 + dir * 102, 962, 540 + dir * 88, 1002);
-              c.bezierCurveTo(540 + dir * 78, 1032, 540 + dir * 32, 1018, 540, 995);
-              c.fill(); c.stroke();
+              c.moveTo(540 + dir * 10, 984);
+              c.bezierCurveTo(540 + dir * 48, 1055, 540 + dir * 32, 1110, 540 + dir * 88, 1168);
+              c.lineWidth = 17; c.strokeStyle = rgb(208, 28, 58); c.stroke();
+              c.lineWidth = 4.5; c.strokeStyle = rgb(255, 178, 195); c.stroke();
 
-              // trailing ribbon tails
+              // Lush curved bow loops
               c.beginPath();
-              c.moveTo(540 + dir * 8, 1005);
-              c.quadraticCurveTo(540 + dir * 46, 1075, 540 + dir * 72, 1148);
-              c.lineWidth = 14; c.strokeStyle = rgb(208, 34, 58); c.stroke();
-              c.lineWidth = 4; c.strokeStyle = rgb(255, 165, 180); c.stroke();
+              c.moveTo(540, 976);
+              c.bezierCurveTo(540 + dir * 56, 916, 540 + dir * 124, 938, 540 + dir * 104, 988);
+              c.bezierCurveTo(540 + dir * 92, 1026, 540 + dir * 36, 1004, 540, 976);
+              c.fillStyle = rgb(238, 44, 74); c.fill();
+              c.lineWidth = 5; c.strokeStyle = rgb(255, 192, 206); c.stroke();
             }
 
-            // center knot
-            c.beginPath(); c.arc(540, 995, 16, 0, 7);
-            c.fillStyle = rgb(245, 58, 84); c.fill();
-            c.lineWidth = 4; c.strokeStyle = gold(.9, 1); c.stroke();
+            // Center satin knot with gold highlight
+            c.beginPath(); c.arc(540, 976, 18, 0, 7);
+            c.fillStyle = rgb(250, 62, 92); c.fill();
+            c.lineWidth = 4.5; c.strokeStyle = gold(.95, 1); c.stroke();
           }
 
           c.restore();
@@ -373,8 +424,8 @@
         ac.setTransform(1, 0, 0, 1, 0, 0); ac.clearRect(0, 0, A.width, A.height);
         ac.setTransform(K, 0, 0, K, 0, 0);
         ac.textAlign = 'center'; ac.textBaseline = 'middle';
-        const fsz = 11.6;
-        const fN = `500 ${fsz}px ${MONO}`, fB = `800 ${fsz}px ${MONO}`;
+        const fsz = 10.6;
+        const fN = `400 ${fsz}px ${MONO}`, fB = `700 ${fsz}px ${MONO}`;
         let curFont = '';
 
         const appear = T < 1.35;
@@ -394,16 +445,13 @@
             }
 
             const lum = Math.pow(m, .9);
-            const lvl = Math.min(10, (lum * 11) | 0);
-            const chars = LV[lvl];
-            const bucket = (appear && boost) ? Math.floor(T * 14) : (h3[i] < .024 ? Math.floor(T * 3) : 0);
-            const ch = chars[Math.floor(((h1[i] * 977 + bucket * .6180339 * (1 + h2[i])) % 1) * chars.length)];
-            if (ch === ' ') continue;
+            const ch = WORD[col % WORD.length];
 
-            const k = Math.min(1, m / .42) / m;
-            let cr = R * k, cg = Gc * k, cb = B * k;
+            const shimmer = h3[i] < .03 ? 1 + .18 * Math.sin(T * 4.5 + h2[i] * 6.28) : 1;
+            const bScale = clamp((.15 + .90 * Math.pow(m, .95)) * shimmer);
+            let cr = (R / m) * bScale, cg = (Gc / m) * bScale, cb = (B / m) * bScale;
             if (boost) { cr = lerp(cr, 255, boost); cg = lerp(cg, 240, boost); cb = lerp(cb, 225, boost); }
-            const font = lum > .58 ? fB : fN;
+            const font = lum > .54 ? fB : fN;
             if (font !== curFont) { ac.font = font; curFont = font; }
             ac.fillStyle = `rgb(${cr | 0},${cg | 0},${cb | 0})`;
             ac.fillText(ch, col * CW + CW / 2, y);
@@ -644,8 +692,8 @@
 
       /* ───────────────────────── message after butterfly leaves ───────────────────────── */
       const textLines = [
-        { t: 'Your smile', w: 350, y: 235, wt: 400 },
-        { t: 'gives me butterfly', w: 620, y: 332, wt: 600 }
+        { t: 'Your smile', w: 350, y: 210, wt: 400 },
+        { t: 'gives me butterfly', w: 620, y: 305, wt: 600 }
       ];
       let textFitted = false;
       function fitTextLines(c) {
@@ -749,9 +797,9 @@
         blc.clearRect(0, 0, BL.width, BL.height);
         blc.drawImage(A, 0, 0, BL.width, BL.height);
         ctx.globalCompositeOperation = 'lighter';
-        try { ctx.filter = 'blur(7px)'; } catch (e) { }
-        ctx.globalAlpha = .52 * mA; ctx.drawImage(BL, 0, 0, W, H);
-        ctx.globalAlpha = .25 * mA; ctx.drawImage(BL, 0, 0, W, H);
+        try { ctx.filter = 'blur(6px)'; } catch (e) { }
+        ctx.globalAlpha = .36 * mA; ctx.drawImage(BL, 0, 0, W, H);
+        ctx.globalAlpha = .16 * mA; ctx.drawImage(BL, 0, 0, W, H);
         ctx.filter = 'none';
         ctx.globalCompositeOperation = 'source-over';
         ctx.globalAlpha = mA;
