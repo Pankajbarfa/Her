@@ -4,21 +4,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Peace Offerings</title>
+  <title>Happy New Year 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet">
   <style>
     :root {
-      --bg-top: #1a0710;
-      --bg-mid: #0c040b;
-      --bg-bot: #040206;
+      --bg-top: #080412;
+      --bg-mid: #130619;
+      --bg-bot: #1e0818;
       --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --gold: #ffd98e;
-      --cream: #fff6f0;
+      --gold: #ffe2a8;
+      --rose: #ff9ebb;
+      --cream: #fff7f2;
     }
 
     * {
@@ -33,8 +34,9 @@
       height: 100%;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 42%, rgba(165, 24, 58, 0.28) 0%, rgba(40, 8, 20, 0.45) 45%, transparent 74%),
-        radial-gradient(circle at 50% 50%, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%);
+        radial-gradient(circle at 50% 30%, rgba(164, 34, 78, 0.22) 0%, transparent 56%),
+        radial-gradient(circle at 50% 82%, rgba(255, 190, 120, 0.1) 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%);
       font-family: var(--sans);
       color: var(--cream);
       user-select: none;
@@ -50,6 +52,52 @@
       z-index: 2;
     }
 
+    /* Subtle corner roses framing the midnight sky */
+    .rose-corner {
+      position: fixed;
+      bottom: -14px;
+      width: clamp(135px, 34vw, 225px);
+      height: auto;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.72;
+      filter: drop-shadow(0 0 24px rgba(210, 38, 78, 0.28));
+      animation: roseSway 7s ease-in-out infinite alternate;
+    }
+
+    .rose-corner.left {
+      left: -16px;
+      transform-origin: bottom left;
+    }
+
+    .rose-corner.right {
+      right: -16px;
+      transform: scaleX(-1);
+      transform-origin: bottom right;
+      animation-name: roseSwayRight;
+      animation-delay: -3.5s;
+    }
+
+    @keyframes roseSway {
+      from {
+        transform: rotate(-1.5deg) scale(1);
+      }
+
+      to {
+        transform: rotate(2deg) scale(1.02);
+      }
+    }
+
+    @keyframes roseSwayRight {
+      from {
+        transform: scaleX(-1) rotate(-1.5deg) scale(1);
+      }
+
+      to {
+        transform: scaleX(-1) rotate(2deg) scale(1.02);
+      }
+    }
+
     .sound-btn {
       position: fixed;
       top: max(14px, env(safe-area-inset-top));
@@ -58,11 +106,11 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 226, 210, 0.16);
-      background: rgba(22, 8, 16, 0.55);
+      border: 1px solid rgba(255, 226, 195, 0.18);
+      background: rgba(18, 8, 22, 0.52);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      color: rgba(255, 234, 222, 0.8);
+      color: rgba(255, 234, 218, 0.82);
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -74,374 +122,329 @@
     }
 
     .sound-btn.muted {
-      opacity: 0.48;
+      opacity: 0.45;
     }
 
     .stage {
       position: relative;
-      z-index: 3;
+      z-index: 4;
       width: 100%;
       height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    /* ───────── Opening Midnight Trigger ───────── */
+    .intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro.hidden {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .spark-btn {
+      position: relative;
+      width: clamp(148px, 38vw, 182px);
+      height: clamp(148px, 38vw, 182px);
+      border-radius: 50%;
+      border: 1px solid rgba(255, 226, 168, 0.36);
+      background:
+        radial-gradient(circle at 38% 32%, rgba(255, 230, 175, 0.24) 0%, rgba(255, 130, 165, 0.12) 48%, rgba(16, 6, 20, 0.72) 100%);
+      box-shadow:
+        0 0 42px rgba(255, 198, 128, 0.24),
+        inset 0 0 26px rgba(255, 210, 160, 0.14);
+      color: var(--cream);
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: max(18px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
-      gap: 12px;
+      gap: 4px;
+      outline: none;
+      animation: orbBreath 2.8s ease-in-out infinite;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
     }
 
-    .header {
-      text-align: center;
+    .spark-btn:hover {
+      box-shadow:
+        0 0 58px rgba(255, 208, 140, 0.36),
+        inset 0 0 30px rgba(255, 215, 170, 0.22);
     }
 
-    .title {
-      margin: 0;
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: clamp(1.85rem, 6.2vw, 2.45rem);
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-      color: #fff6f1;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+    .spark-btn:active {
+      transform: scale(0.95);
     }
 
-    .sub {
-      margin: 5px 0 0;
-      font-size: 0.82rem;
-      color: rgba(255, 222, 212, 0.65);
-      letter-spacing: 0.03em;
-    }
-
-    /* ───────── Capsule Machine ───────── */
-    .machine-wrap {
-      position: relative;
-      display: grid;
-      place-items: center;
-      padding: 6px;
-    }
-
-    .machine-glow {
+    .spark-btn::after {
+      content: "";
       position: absolute;
-      width: clamp(230px, 60vw, 310px);
-      height: clamp(230px, 60vw, 310px);
+      inset: -11px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 86, 120, 0.28) 0%, rgba(255, 196, 128, 0.08) 52%, transparent 74%);
-      filter: blur(22px);
+      border: 1px dashed rgba(255, 222, 168, 0.28);
+      animation: spinSlow 24s linear infinite;
       pointer-events: none;
     }
 
-    .machine-svg {
-      position: relative;
-      width: clamp(235px, 62vw, 290px);
-      height: auto;
-      overflow: visible;
-      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.65));
-    }
-
-    .machine-wrap.rattle .machine-svg {
-      animation: rattle 0.34s ease-in-out;
-    }
-
-    @keyframes rattle {
-
-      0%,
-      100% {
-        transform: translate(0, 0) rotate(0deg);
-      }
-
-      20% {
-        transform: translate(-3px, 1px) rotate(-1.6deg);
-      }
-
-      45% {
-        transform: translate(3px, -2px) rotate(1.8deg);
-      }
-
-      70% {
-        transform: translate(-2px, 1px) rotate(-1deg);
-      }
-    }
-
-    .cap-in-dome {
-      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .cap-in-dome.gone {
-      opacity: 0;
-      transform: translateY(22px) scale(0.7);
-      pointer-events: none;
-    }
-
-    /* Interactive Dial */
-    .dial-group {
-      cursor: pointer;
-      transform-origin: 140px 238px;
-      transition: transform 0.52s cubic-bezier(0.34, 1.4, 0.64, 1), filter 0.2s ease;
-    }
-
-    .dial-group:hover {
-      filter: brightness(1.08);
-    }
-
-    .dial-pulse {
-      transform-origin: 140px 238px;
-      animation: dialPulse 2.1s ease-in-out infinite;
-    }
-
-    .machine-wrap.busy .dial-pulse,
-    .machine-wrap.empty .dial-pulse {
-      animation: none;
-      opacity: 0;
-    }
-
-    @keyframes dialPulse {
+    @keyframes orbBreath {
 
       0%,
       100% {
         transform: scale(1);
-        opacity: 0.55;
       }
 
       50% {
-        transform: scale(1.18);
-        opacity: 0;
+        transform: scale(1.04);
       }
     }
 
-    /* Dropped Capsule in Tray */
-    .tray-capsule {
-      opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
-      transform: translateY(-28px) scale(0.72);
-      transition: opacity 0.2s ease, transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
-      pointer-events: none;
+    @keyframes spinSlow {
+      to {
+        transform: rotate(360deg);
+      }
     }
 
-    .tray-capsule.dropped {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* Invisible accessible hit button over the dial */
-    .turn-btn {
-      position: absolute;
-      left: 50%;
-      top: 67%;
-      transform: translate(-50%, -50%);
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      background: transparent;
-      border: 0;
-      cursor: pointer;
-      outline: none;
-      z-index: 4;
-    }
-
-    .turn-btn:disabled {
-      cursor: default;
-    }
-
-    .turn-btn:focus-visible {
-      box-shadow: 0 0 0 3px rgba(255, 217, 142, 0.7);
-    }
-
-    /* ───────── Tray Dots & Action ───────── */
-    .tray-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 34px;
-    }
-
-    .cap-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 224, 212, 0.2);
-      background: rgba(255, 255, 255, 0.04);
-      display: grid;
-      place-items: center;
-      font-size: 0.78rem;
-      color: transparent;
-      cursor: default;
-      transition: transform 0.22s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .cap-dot.unlocked {
-      color: #fff;
-      cursor: pointer;
-      border-color: rgba(255, 232, 220, 0.55);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    }
-
-    .cap-dot.unlocked:hover {
-      transform: translateY(-2px) scale(1.08);
-    }
-
-    .cap-dot.gold.unlocked {
-      border-color: rgba(255, 217, 142, 0.85);
-      box-shadow: 0 0 16px rgba(255, 217, 142, 0.38);
-    }
-
-    .hint {
-      margin: 0;
-      font-size: 0.8rem;
-      color: rgba(255, 224, 212, 0.74);
-      min-height: 20px;
-      letter-spacing: 0.02em;
-    }
-
-    .refill-btn {
-      display: none;
-      padding: 8px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 217, 142, 0.35);
-      background: rgba(255, 217, 142, 0.12);
-      color: #ffe8bd;
-      font-family: var(--sans);
-      font-size: 0.78rem;
+    .orb-sub {
+      font-size: 0.7rem;
       font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.18s ease;
-    }
-
-    .refill-btn.show {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .refill-btn:hover {
-      background: rgba(255, 217, 142, 0.22);
-    }
-
-    .refill-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* ───────── Capsule Reveal Modal ───────── */
-    .reveal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 15;
-      display: grid;
-      place-items: center;
-      padding: 22px;
-      background: rgba(7, 2, 6, 0.74);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s ease;
-    }
-
-    .reveal-overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .reveal-card {
-      width: min(100%, 360px);
-      padding: 28px 24px 24px;
-      border-radius: 26px;
-      background: linear-gradient(170deg, rgba(48, 16, 30, 0.94) 0%, rgba(18, 6, 13, 0.97) 100%);
-      border: 1px solid rgba(255, 224, 210, 0.2);
-      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 245, 238, 0.14);
-      text-align: center;
-      transform: translateY(18px) scale(0.92);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
-    }
-
-    .reveal-overlay.open .reveal-card {
-      transform: translateY(0) scale(1);
-    }
-
-    .reveal-card.golden {
-      border-color: rgba(255, 217, 142, 0.55);
-      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.75), 0 0 38px rgba(255, 200, 110, 0.18);
-    }
-
-    .cap-badge {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 1.65rem;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 228, 216, 0.2);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-    }
-
-    .reveal-tag {
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(255, 216, 202, 0.68);
+      color: rgba(255, 226, 175, 0.85);
     }
 
-    .reveal-card.golden .reveal-tag {
+    .orb-year {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(2.1rem, 7vw, 2.7rem);
+      line-height: 1;
+      background: linear-gradient(135deg, #fff6df 0%, #ffd992 52%, #ffb3c6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 26px rgba(255, 210, 140, 0.25);
+    }
+
+    .intro-hint {
+      margin: 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.12rem, 4vw, 1.32rem);
+      color: rgba(255, 232, 224, 0.84);
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ───────── Poetic New Year Card ───────── */
+    .wish-wrap {
+      position: relative;
+      width: min(100%, 430px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(18px) scale(0.95);
+      pointer-events: none;
+      transition: opacity 0.9s ease 0.35s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+
+    .wish-wrap.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .wish-card {
+      position: relative;
+      width: 100%;
+      padding: clamp(30px, 6vw, 42px) clamp(22px, 5.5vw, 34px) clamp(26px, 5vw, 34px);
+      border-radius: 28px;
+      background: linear-gradient(168deg, rgba(36, 14, 34, 0.56) 0%, rgba(16, 6, 20, 0.72) 100%);
+      border: 1px solid rgba(255, 224, 180, 0.22);
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.62),
+        0 0 50px rgba(255, 175, 145, 0.1),
+        inset 0 1px 0 rgba(255, 245, 230, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Perched glowing butterfly at card crown */
+    .crown-butterfly {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 40px;
+      filter: drop-shadow(0 0 14px rgba(255, 214, 148, 0.65));
+      animation: flutterCrown 3.2s ease-in-out infinite;
+    }
+
+    @keyframes flutterCrown {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0px) scaleX(1);
+      }
+
+      25% {
+        transform: translateX(-50%) translateY(-3px) scaleX(0.84);
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(0px) scaleX(1);
+      }
+
+      75% {
+        transform: translateX(-50%) translateY(-2px) scaleX(0.88);
+      }
+    }
+
+    .year-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 226, 168, 0.3);
+      background: rgba(255, 217, 142, 0.08);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
       color: var(--gold);
     }
 
-    .reveal-title {
-      margin: 8px 0 8px;
+    .wish-title {
+      margin: 14px 0 14px;
       font-family: var(--serif);
       font-weight: 600;
-      font-size: clamp(1.55rem, 5.5vw, 1.9rem);
-      line-height: 1.12;
-      color: #fff6f1;
+      font-size: clamp(2.15rem, 7.6vw, 2.95rem);
+      line-height: 1.05;
+      background: linear-gradient(135deg, #fffaf2 0%, #ffe0a6 52%, #ffb2c8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .reveal-body {
+    .divider {
+      width: 68px;
+      height: 1px;
+      margin: 0 auto 16px;
+      background: linear-gradient(90deg, transparent, rgba(255, 222, 168, 0.65), transparent);
+    }
+
+    .poem {
       margin: 0 auto;
-      max-width: 28ch;
+      max-width: 31ch;
       font-family: var(--serif);
       font-style: italic;
-      font-size: 1.12rem;
-      line-height: 1.48;
-      color: rgba(255, 232, 222, 0.9);
+      font-weight: 500;
+      font-size: clamp(1.18rem, 4.1vw, 1.38rem);
+      line-height: 1.62;
+      color: rgba(255, 240, 232, 0.94);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
     }
 
-    .collect-btn {
-      margin-top: 20px;
-      padding: 10px 22px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 218, 204, 0.28);
-      background: rgba(255, 206, 190, 0.14);
-      color: #fff4ec;
-      font-family: var(--sans);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.18s ease;
+    .poem span {
+      display: block;
     }
 
-    .collect-btn:hover {
-      background: rgba(255, 206, 190, 0.24);
+    .poem .gold-line {
+      margin-top: 8px;
+      color: #ffe5b4;
     }
 
-    .collect-btn:active {
-      transform: scale(0.96);
+    .tap-sky-hint {
+      margin-top: 16px;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      color: rgba(255, 224, 210, 0.55);
+      opacity: 0;
+      transition: opacity 1s ease 1.8s;
     }
 
-    .reveal-card.golden .collect-btn {
-      border-color: rgba(255, 217, 142, 0.55);
-      background: rgba(255, 217, 142, 0.18);
-      color: #fff2d6;
+    .wish-wrap.show .tap-sky-hint {
+      opacity: 1;
     }
   </style>
 </head>
 
 <body>
   <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- Corner Velvet Roses -->
+  <svg class="rose-corner left" viewBox="0 0 220 200" aria-hidden="true">
+    <defs>
+      <radialGradient id="roseOuter" cx="45%" cy="40%" r="65%">
+        <stop offset="0%" stop-color="#ff6b8b" />
+        <stop offset="55%" stop-color="#c21f45" />
+        <stop offset="100%" stop-color="#5e0b22" />
+      </radialGradient>
+      <radialGradient id="roseInner" cx="42%" cy="38%" r="65%">
+        <stop offset="0%" stop-color="#ff9ab3" />
+        <stop offset="60%" stop-color="#db2e58" />
+        <stop offset="100%" stop-color="#7c102e" />
+      </radialGradient>
+      <linearGradient id="leafGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#4e6b4e" />
+        <stop offset="100%" stop-color="#1e3124" />
+      </linearGradient>
+    </defs>
+    <!-- Leaves -->
+    <path d="M40 165 C10 120, 35 80, 78 96 C62 128, 52 150, 40 165 Z" fill="url(#leafGold)" opacity="0.9" />
+    <path d="M110 175 C135 135, 178 130, 194 162 C164 176, 134 180, 110 175 Z" fill="url(#leafGold)" opacity="0.85" />
+    <path d="M72 130 C64 78, 102 48, 128 78 C110 105, 92 120, 72 130 Z" fill="url(#leafGold)" opacity="0.75" />
+    <!-- Main Rose Bloom -->
+    <g transform="translate(82 138)">
+      <circle cx="0" cy="0" r="46" fill="url(#roseOuter)" />
+      <path d="M-40 -10 C-44 -42, -8 -52, 16 -36 C36 -22, 42 12, 18 32 C-6 48, -36 30, -40 -10 Z"
+        fill="url(#roseOuter)" stroke="rgba(255,180,200,0.22)" stroke-width="1" />
+      <path d="M-28 4 C-30 -24, 0 -36, 20 -20 C34 -8, 28 22, 4 28 C-16 32, -26 20, -28 4 Z"
+        fill="url(#roseInner)" stroke="rgba(255,205,220,0.28)" stroke-width="1" />
+      <path d="M-14 -4 C-16 -18, 4 -22, 14 -10 C20 0, 12 16, -2 15 C-12 14, -14 4, -14 -4 Z" fill="#ff7597"
+        opacity="0.85" />
+      <path d="M-5 -3 C-5 -10, 6 -10, 7 -2 C8 5, -2 8, -5 -3 Z" fill="#ffc2d1" opacity="0.9" />
+    </g>
+    <!-- Smaller Side Bud -->
+    <g transform="translate(148 166) scale(0.62)">
+      <circle cx="0" cy="0" r="38" fill="url(#roseOuter)" />
+      <path d="M-26 2 C-28 -20, 2 -32, 18 -16 C28 -4, 22 18, 2 24 C-14 28, -24 16, -26 2 Z"
+        fill="url(#roseInner)" />
+      <path d="M-10 -2 C-10 -12, 6 -14, 10 -4 C12 4, 2 10, -10 -2 Z" fill="#ff8fab" />
+    </g>
+  </svg>
+
+  <svg class="rose-corner right" viewBox="0 0 220 200" aria-hidden="true">
+    <path d="M40 165 C10 120, 35 80, 78 96 C62 128, 52 150, 40 165 Z" fill="url(#leafGold)" opacity="0.9" />
+    <path d="M110 175 C135 135, 178 130, 194 162 C164 176, 134 180, 110 175 Z" fill="url(#leafGold)" opacity="0.85" />
+    <path d="M72 130 C64 78, 102 48, 128 78 C110 105, 92 120, 72 130 Z" fill="url(#leafGold)" opacity="0.75" />
+    <g transform="translate(82 138)">
+      <circle cx="0" cy="0" r="46" fill="url(#roseOuter)" />
+      <path d="M-40 -10 C-44 -42, -8 -52, 16 -36 C36 -22, 42 12, 18 32 C-6 48, -36 30, -40 -10 Z"
+        fill="url(#roseOuter)" stroke="rgba(255,180,200,0.22)" stroke-width="1" />
+      <path d="M-28 4 C-30 -24, 0 -36, 20 -20 C34 -8, 28 22, 4 28 C-16 32, -26 20, -28 4 Z"
+        fill="url(#roseInner)" stroke="rgba(255,205,220,0.28)" stroke-width="1" />
+      <path d="M-14 -4 C-16 -18, 4 -22, 14 -10 C20 0, 12 16, -2 15 C-12 14, -14 4, -14 -4 Z" fill="#ff7597"
+        opacity="0.85" />
+      <path d="M-5 -3 C-5 -10, 6 -10, 7 -2 C8 5, -2 8, -5 -3 Z" fill="#ffc2d1" opacity="0.9" />
+    </g>
+    <g transform="translate(148 166) scale(0.62)">
+      <circle cx="0" cy="0" r="38" fill="url(#roseOuter)" />
+      <path d="M-26 2 C-28 -20, 2 -32, 18 -16 C28 -4, 22 18, 2 24 C-14 28, -24 16, -26 2 Z"
+        fill="url(#roseInner)" />
+      <path d="M-10 -2 C-10 -12, 6 -14, 10 -4 C12 4, 2 10, -10 -2 Z" fill="#ff8fab" />
+    </g>
+  </svg>
 
   <button id="soundBtn" class="sound-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
     <svg id="soundOn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -458,216 +461,77 @@
   </button>
 
   <main class="stage">
-    <header class="header">
-      <h1 class="title">Peace Offerings</h1>
-      <p class="sub">Free today · zero excuses inside</p>
-    </header>
-
-    <div id="machineWrap" class="machine-wrap">
-      <div class="machine-glow" aria-hidden="true"></div>
-
-      <svg class="machine-svg" viewBox="0 0 280 355" aria-hidden="true">
-        <defs>
-          <radialGradient id="domeGrad" cx="38%" cy="28%" r="68%">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.28)" />
-            <stop offset="55%" stop-color="rgba(255,220,230,0.08)" />
-            <stop offset="100%" stop-color="rgba(255,150,175,0.16)" />
-          </radialGradient>
-          <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#d44560" />
-            <stop offset="55%" stop-color="#b12642" />
-            <stop offset="100%" stop-color="#7c152b" />
-          </linearGradient>
-          <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffe7b0" />
-            <stop offset="55%" stop-color="#e4b05d" />
-            <stop offset="100%" stop-color="#a8732a" />
-          </linearGradient>
-          <linearGradient id="goldCap" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fff1b8" />
-            <stop offset="55%" stop-color="#f7c454" />
-            <stop offset="100%" stop-color="#c4831e" />
-          </linearGradient>
-        </defs>
-
-        <!-- Base Shadow -->
-        <ellipse cx="140" cy="342" rx="88" ry="11" fill="rgba(0,0,0,0.45)" />
-
-        <!-- Top Brass Finial -->
-        <ellipse cx="140" cy="24" rx="22" ry="6" fill="url(#brassGrad)" />
-        <circle cx="140" cy="18" r="8" fill="url(#brassGrad)" />
-
-        <!-- Glass Dome Back -->
-        <circle cx="140" cy="108" r="86" fill="rgba(24, 8, 18, 0.52)" stroke="rgba(255,225,220,0.28)"
-          stroke-width="2" />
-
-        <!-- Capsules Sitting Inside Dome -->
-        <g id="domeCap3" class="cap-in-dome">
-          <!-- Golden Capsule (Last) -->
-          <circle cx="142" cy="84" r="21" fill="url(#goldCap)" />
-          <path d="M121 84 A21 21 0 0 0 163 84 Z" fill="rgba(255,250,230,0.5)" />
-          <line x1="121" y1="84" x2="163" y2="84" stroke="rgba(140,88,16,0.45)" stroke-width="1.8" />
-          <circle cx="134" cy="75" r="4.5" fill="rgba(255,255,255,0.65)" />
-        </g>
-
-        <g id="domeCap2" class="cap-in-dome">
-          <!-- Coral Capsule -->
-          <circle cx="170" cy="126" r="21" fill="#ff8f7a" />
-          <path d="M149 126 A21 21 0 0 0 191 126 Z" fill="#fff3ec" />
-          <line x1="149" y1="126" x2="191" y2="126" stroke="rgba(120,30,40,0.25)" stroke-width="1.6" />
-          <circle cx="163" cy="117" r="4" fill="rgba(255,255,255,0.6)" />
-        </g>
-
-        <g id="domeCap1" class="cap-in-dome">
-          <!-- Lavender Capsule -->
-          <circle cx="106" cy="124" r="21" fill="#c7a4ff" />
-          <path d="M85 124 A21 21 0 0 0 127 124 Z" fill="#fff3ec" />
-          <line x1="85" y1="124" x2="127" y2="124" stroke="rgba(60,30,100,0.25)" stroke-width="1.6" />
-          <circle cx="99" cy="115" r="4" fill="rgba(255,255,255,0.6)" />
-        </g>
-
-        <g id="domeCap0" class="cap-in-dome">
-          <!-- Rose Pink Capsule (First) -->
-          <circle cx="138" cy="142" r="21" fill="#ff7aa2" />
-          <path d="M117 142 A21 21 0 0 0 159 142 Z" fill="#fff3ec" />
-          <line x1="117" y1="142" x2="159" y2="142" stroke="rgba(120,20,50,0.25)" stroke-width="1.6" />
-          <circle cx="131" cy="133" r="4" fill="rgba(255,255,255,0.65)" />
-        </g>
-
-        <!-- Glass Dome Shine Overlay -->
-        <circle cx="140" cy="108" r="86" fill="url(#domeGrad)" pointer-events="none" />
-        <path d="M78 76 C88 46, 118 32, 146 34" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="5"
-          stroke-linecap="round" pointer-events="none" />
-        <circle cx="72" cy="92" r="3" fill="rgba(255,255,255,0.42)" pointer-events="none" />
-
-        <!-- Brass Neck Collar -->
-        <rect x="74" y="176" width="132" height="16" rx="8" fill="url(#brassGrad)" />
-
-        <!-- Machine Enamel Body -->
-        <path d="M68 190 L212 190 L226 322 C226 332, 218 338, 206 338 L74 338 C62 338, 54 332, 54 322 Z"
-          fill="url(#bodyGrad)" stroke="rgba(255,220,220,0.22)" stroke-width="1.5" />
-
-        <!-- Tiny Plaque -->
-        <rect x="96" y="198" width="88" height="16" rx="5" fill="rgba(28, 6, 14, 0.55)" stroke="rgba(255,217,142,0.42)"
-          stroke-width="1" />
-        <text x="140" y="209" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700"
-          letter-spacing="1.4" fill="#ffe4b5" text-anchor="middle">FREE TODAY</text>
-
-        <!-- Dial Glow Pulse -->
-        <circle class="dial-pulse" cx="140" cy="238" r="26" fill="none" stroke="#ffd98e" stroke-width="2.5" />
-
-        <!-- Brass Rotary Dial -->
-        <g id="dialGroup" class="dial-group">
-          <circle cx="140" cy="238" r="24" fill="url(#brassGrad)" stroke="rgba(90,48,12,0.45)" stroke-width="1.5" />
-          <circle cx="140" cy="238" r="18" fill="none" stroke="rgba(255,250,235,0.45)" stroke-width="1.2" />
-          <rect x="122" y="233" width="36" height="10" rx="5" fill="#fff3d6" stroke="#a6722a" stroke-width="1.2" />
-        </g>
-
-        <!-- Dispense Chute -->
-        <rect x="108" y="278" width="64" height="44" rx="10" fill="#230812" stroke="rgba(255,217,142,0.35)"
-          stroke-width="1.5" />
-        <rect x="113" y="282" width="54" height="14" rx="4" fill="rgba(255,255,255,0.06)" />
-
-        <!-- Dropped Capsule Inside Chute -->
-        <g id="trayCapsule" class="tray-capsule">
-          <circle id="trayCapTop" cx="140" cy="304" r="14" fill="#ff7aa2" />
-          <path d="M126 304 A14 14 0 0 0 154 304 Z" fill="#fff4ed" />
-          <line x1="126" y1="304" x2="154" y2="304" stroke="rgba(80,20,30,0.3)" stroke-width="1.4" />
-          <circle cx="135" cy="298" r="2.8" fill="rgba(255,255,255,0.65)" />
-        </g>
-      </svg>
-
-      <button id="turnBtn" class="turn-btn" type="button" aria-label="Turn dial to dispense a peace offering"></button>
+    <!-- Opening Prompt -->
+    <div id="intro" class="intro">
+      <button id="sparkBtn" class="spark-btn" type="button" aria-label="Tap to welcome 2027">
+        <span class="orb-sub">31 Dec · Midnight</span>
+        <span class="orb-year">2027</span>
+      </button>
+      <p class="intro-hint">Tap to light the sky</p>
     </div>
 
-    <div class="tray-bar" aria-label="Collected vouchers">
-      <button class="cap-dot" data-idx="0" type="button" aria-label="Voucher 1">🎤</button>
-      <button class="cap-dot" data-idx="1" type="button" aria-label="Voucher 2">🍕</button>
-      <button class="cap-dot" data-idx="2" type="button" aria-label="Voucher 3">🫂</button>
-      <button class="cap-dot gold" data-idx="3" type="button" aria-label="Golden capsule">💛</button>
-    </div>
+    <!-- Poetic New Year Card -->
+    <section id="wishWrap" class="wish-wrap" aria-live="polite">
+      <div class="wish-card">
+        <!-- Perched Butterfly Accent -->
+        <svg class="crown-butterfly" viewBox="0 0 64 52" aria-hidden="true">
+          <defs>
+            <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe5a8" />
+              <stop offset="55%" stop-color="#ff9ebb" />
+              <stop offset="100%" stop-color="#a2d9ff" />
+            </linearGradient>
+          </defs>
+          <path d="M32 26 C22 6, 4 6, 6 22 C8 32, 22 33, 32 28 Z" fill="url(#wingGrad)" opacity="0.92" />
+          <path d="M32 26 C42 6, 60 6, 58 22 C56 32, 42 33, 32 28 Z" fill="url(#wingGrad)" opacity="0.92" />
+          <path d="M32 28 C22 31, 14 43, 21 46 C27 48, 31 38, 32 30 Z" fill="url(#wingGrad)" opacity="0.82" />
+          <path d="M32 28 C42 31, 50 43, 43 46 C37 48, 33 38, 32 30 Z" fill="url(#wingGrad)" opacity="0.82" />
+          <ellipse cx="32" cy="29" rx="1.8" ry="8" fill="#fff4df" />
+        </svg>
 
-    <p id="hintText" class="hint">Tap the dial</p>
-    <button id="refillBtn" class="refill-btn" type="button">↻ Refill machine</button>
+        <span class="year-pill">2026 → 2027</span>
+        <h1 class="wish-title">Happy New Year</h1>
+        <div class="divider" aria-hidden="true"></div>
+
+        <p class="poem">
+          <span>Thank you for making my December so beautiful.</span>
+          <span>Welcoming a brand new year with you</span>
+          <span>is the best gift I could ever ask for.</span>
+          <span class="gold-line">Here’s to every midnight ahead of us.</span>
+        </p>
+      </div>
+      <div class="tap-sky-hint">Tap anywhere for more fireworks</div>
+    </section>
   </main>
-
-  <!-- Capsule Reveal Overlay -->
-  <div id="revealOverlay" class="reveal-overlay" role="dialog" aria-modal="true" aria-labelledby="revealTitle">
-    <div id="revealCard" class="reveal-card">
-      <div id="capBadge" class="cap-badge" aria-hidden="true">🎤</div>
-      <div id="revealTag" class="reveal-tag">Voucher #1</div>
-      <h2 id="revealTitle" class="reveal-title">5-Min Roast Pass</h2>
-      <p id="revealBody" class="reveal-body">Roast me freely. Zero defense allowed.</p>
-      <button id="collectBtn" class="collect-btn" type="button">Keep</button>
-    </div>
-  </div>
 
   <script>
     (() => {
-      const CAPSULES = [
-        {
-          emoji: '🎤',
-          color: '#ff7aa2',
-          tag: 'Voucher #1',
-          title: '5-Min Roast Pass',
-          body: 'Roast me freely. Zero defense allowed.',
-          golden: false
-        },
-        {
-          emoji: '🍕',
-          color: '#c7a4ff',
-          tag: 'Voucher #2',
-          title: 'Instant Agreement',
-          body: "You're right. Even on questionable food takes.",
-          golden: false
-        },
-        {
-          emoji: '🫂',
-          color: '#ff8f7a',
-          tag: 'Voucher #3',
-          title: 'Unlimited Hugs',
-          body: 'Redeemable immediately. Never expires.',
-          golden: false
-        },
-        {
-          emoji: '💛',
-          color: '#f7c454',
-          tag: 'Golden Capsule',
-          title: 'No joke in this one',
-          body: "I'm genuinely sorry for what I said. You never have to doubt where you stand with me.",
-          golden: true
-        }
-      ];
-
-      const machineWrap = document.getElementById('machineWrap');
-      const dialGroup = document.getElementById('dialGroup');
-      const turnBtn = document.getElementById('turnBtn');
-      const trayCapsule = document.getElementById('trayCapsule');
-      const trayCapTop = document.getElementById('trayCapTop');
-      const hintText = document.getElementById('hintText');
-      const refillBtn = document.getElementById('refillBtn');
-
-      const revealOverlay = document.getElementById('revealOverlay');
-      const revealCard = document.getElementById('revealCard');
-      const capBadge = document.getElementById('capBadge');
-      const revealTag = document.getElementById('revealTag');
-      const revealTitle = document.getElementById('revealTitle');
-      const revealBody = document.getElementById('revealBody');
-      const collectBtn = document.getElementById('collectBtn');
-
+      const canvas = document.getElementById('fx');
+      const ctx = canvas.getContext('2d');
+      const intro = document.getElementById('intro');
+      const sparkBtn = document.getElementById('sparkBtn');
+      const wishWrap = document.getElementById('wishWrap');
       const soundBtn = document.getElementById('soundBtn');
       const soundOn = document.getElementById('soundOn');
       const soundOff = document.getElementById('soundOff');
 
-      const dots = Array.from(document.querySelectorAll('.cap-dot'));
-      const domeCaps = [0, 1, 2, 3].map(i => document.getElementById(`domeCap${i}`));
-
-      let nextIdx = 0;
-      let busy = false;
-      let dialAngle = 0;
+      let W = 0, H = 0, DPR = 1;
+      let started = false;
       let soundEnabled = true;
       let ac = null;
+      let autoTimer = null;
 
+      function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      /* ───────── Web Audio Firework Synth ───────── */
       function getAC() {
         if (!soundEnabled) return null;
         try {
@@ -682,237 +546,428 @@
         }
       }
 
-      function tone(freq, dur = 0.08, type = 'sine', vol = 0.08, endFreq = null) {
+      function playFireworkBoom(soft = false) {
         const ctxA = getAC();
         if (!ctxA) return;
         try {
           const now = ctxA.currentTime;
+
+          // Warm low boom
           const osc = ctxA.createOscillator();
           const gain = ctxA.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, now);
-          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(vol, now + 0.01);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(125, now);
+          osc.frequency.exponentialRampToValueAtTime(34, now + 0.36);
+          gain.gain.setValueAtTime(soft ? 0.06 : 0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
           osc.connect(gain);
           gain.connect(ctxA.destination);
           osc.start(now);
-          osc.stop(now + dur + 0.02);
+          osc.stop(now + 0.42);
+
+          // Filtered crackle tail
+          const len = Math.floor(ctxA.sampleRate * 0.42);
+          const buf = ctxA.createBuffer(1, len, ctxA.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            const env = Math.pow(1 - i / len, 2.1);
+            data[i] = (Math.random() < 0.08 ? (Math.random() * 2 - 1) : (Math.random() * 0.25 - 0.125)) * env;
+          }
+          const src = ctxA.createBufferSource();
+          src.buffer = buf;
+          const filter = ctxA.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1800;
+          const nGain = ctxA.createGain();
+          nGain.gain.setValueAtTime(soft ? 0.05 : 0.09, now);
+          nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+          src.connect(filter);
+          filter.connect(nGain);
+          nGain.connect(ctxA.destination);
+          src.start(now);
         } catch (_) { }
       }
 
-      function playTurnSound() {
-        tone(340, 0.05, 'triangle', 0.07, 460);
-        setTimeout(() => tone(290, 0.06, 'triangle', 0.06, 210), 110);
-      }
-
-      function playDropSound() {
-        tone(220, 0.09, 'sine', 0.09, 130);
-        setTimeout(() => tone(420, 0.07, 'sine', 0.05, 520), 80);
-      }
-
-      function playPopSound(isGold) {
-        if (isGold) {
-          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-            setTimeout(() => tone(f, 0.28, 'sine', 0.065), i * 65);
+      function playShimmerChime() {
+        const ctxA = getAC();
+        if (!ctxA) return;
+        try {
+          const now = ctxA.currentTime;
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = ctxA.createOscillator();
+            const g = ctxA.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            g.gain.setValueAtTime(0.0001, now + idx * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.045, now + idx * 0.09 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.7);
+            osc.connect(g);
+            g.connect(ctxA.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.75);
           });
-        } else {
-          tone(540, 0.09, 'sine', 0.07, 740);
-          setTimeout(() => tone(780, 0.14, 'triangle', 0.055), 55);
-        }
+        } catch (_) { }
       }
 
-      soundBtn.addEventListener('click', () => {
+      soundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         soundEnabled = !soundEnabled;
         soundBtn.classList.toggle('muted', !soundEnabled);
         soundOn.style.display = soundEnabled ? '' : 'none';
         soundOff.style.display = soundEnabled ? 'none' : '';
-        if (soundEnabled) tone(560, 0.07, 'sine', 0.06);
       });
 
-      /* ───────── Canvas Sparkles ───────── */
-      const canvas = document.getElementById('fx');
-      const ctx = canvas.getContext('2d');
-      let W = 0, H = 0, DPR = 1;
-      const sparks = [];
-      const stars = Array.from({ length: 58 }, () => ({
+      /* ───────── Particle Pools ───────── */
+      const PALETTES = [
+        ['255,226,154', '255,244,210', '255,190,120'], // Champagne Gold
+        ['255,152,186', '255,208,224', '255,235,190'], // Rose Gold
+        ['165,225,255', '235,248,255', '255,216,156'], // Moonlight & Gold
+        ['255,120,148', '255,196,136', '255,245,230']  // Ruby & Warm Spark
+      ];
+
+      const stars = Array.from({ length: 85 }, () => ({
         x: Math.random(),
-        y: Math.random(),
-        r: 0.7 + Math.random() * 1.4,
-        a: 0.1 + Math.random() * 0.28,
-        s: 0.6 + Math.random() * 1.2,
+        y: Math.random() * 0.85,
+        r: 0.6 + Math.random() * 1.4,
+        a: 0.14 + Math.random() * 0.45,
+        s: 0.8 + Math.random() * 1.6,
         p: Math.random() * Math.PI * 2
       }));
 
-      function resize() {
-        DPR = Math.min(window.devicePixelRatio || 1, 2);
-        W = window.innerWidth;
-        H = window.innerHeight;
-        canvas.width = Math.round(W * DPR);
-        canvas.height = Math.round(H * DPR);
-      }
-      window.addEventListener('resize', resize);
-      resize();
+      const rockets = [];
+      const sparks = [];
+      const rings = [];
+      const glitters = [];
+      const petals = [];
+      const butterflies = [];
 
-      function burst(x, y, isGold) {
-        const count = isGold ? 34 : 18;
+      const BUTTERFLY_THEMES = [
+        { a: '#ffe3a3', b: '#ff9ebb' },
+        { a: '#a9e4ff', b: '#f5b8ff' },
+        { a: '#ffc0cb', b: '#ffe7b3' },
+        { a: '#ffd394', b: '#ff85a8' }
+      ];
+
+      function spawnButterfly(x, y, initial = false) {
+        if (butterflies.length >= 8) return;
+        const theme = BUTTERFLY_THEMES[Math.floor(Math.random() * BUTTERFLY_THEMES.length)];
+        const dir = Math.random() < 0.5 ? 1 : -1;
+        butterflies.push({
+          x: x ?? (initial ? Math.random() * W : (dir > 0 ? -30 : W + 30)),
+          y: y ?? (H * (0.2 + Math.random() * 0.65)),
+          vx: dir * (0.55 + Math.random() * 0.75),
+          vy: -(0.25 + Math.random() * 0.45),
+          size: 10 + Math.random() * 8,
+          phase: Math.random() * Math.PI * 2,
+          flapSpd: 0.15 + Math.random() * 0.08,
+          driftSeed: Math.random() * 10,
+          theme,
+          alpha: initial ? 0.85 : 0
+        });
+      }
+
+      // Start with 2 quiet butterflies in the night sky
+      spawnButterfly(W * 0.25, H * 0.34, true);
+      spawnButterfly(W * 0.76, H * 0.38, true);
+
+      function spawnPetal() {
+        if (petals.length >= 24) return;
+        petals.push({
+          x: Math.random() * W,
+          y: -20,
+          vx: -0.35 + Math.random() * 0.7,
+          vy: 0.65 + Math.random() * 0.85,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.03,
+          tilt: Math.random() * Math.PI * 2,
+          size: 5.5 + Math.random() * 5,
+          color: Math.random() < 0.6 ? '225,44,86' : '255,142,175',
+          alpha: 0.45 + Math.random() * 0.35
+        });
+      }
+
+      function spawnGlitter() {
+        if (glitters.length >= 55) return;
+        glitters.push({
+          x: Math.random() * W,
+          y: -10,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: 0.5 + Math.random() * 0.9,
+          r: 1.2 + Math.random() * 2.2,
+          phase: Math.random() * Math.PI * 2,
+          color: Math.random() < 0.65 ? '255,226,158' : '255,192,212'
+        });
+      }
+
+      function explodeFirework(cx, cy, softSound = true) {
+        const pal = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+        const count = sparks.length > 360 ? 34 : 58;
+        rings.push({ x: cx, y: cy, r: 4, maxR: 75 + Math.random() * 45, alpha: 0.45, color: pal[0] });
+
         for (let i = 0; i < count; i++) {
-          const ang = Math.random() * Math.PI * 2;
-          const spd = 1.8 + Math.random() * (isGold ? 5 : 3.6);
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+          const spd = 1.6 + Math.random() * 4.8;
           sparks.push({
-            x,
-            y,
+            x: cx,
+            y: cy,
+            px: cx,
+            py: cy,
             vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 1.6,
-            r: 2 + Math.random() * 3.2,
+            vy: Math.sin(ang) * spd,
+            r: 1.3 + Math.random() * 1.9,
             life: 1,
-            decay: 0.016 + Math.random() * 0.018,
-            color: isGold
-              ? (Math.random() < 0.65 ? '255,217,142' : '255,245,215')
-              : (Math.random() < 0.5 ? '255,155,185' : '255,220,175')
+            decay: 0.011 + Math.random() * 0.012,
+            twinkle: Math.random() < 0.45,
+            color: pal[Math.floor(Math.random() * pal.length)]
           });
         }
+        playFireworkBoom(softSound);
       }
 
+      function launchRocket(tx, ty, softSound = true) {
+        const startX = W * (0.25 + Math.random() * 0.5);
+        const startY = H + 12;
+        const targetX = tx ?? W * (0.14 + Math.random() * 0.72);
+        const targetY = ty ?? H * (0.12 + Math.random() * 0.36);
+        const frames = 26 + Math.floor(Math.random() * 12);
+        rockets.push({
+          x: startX,
+          y: startY,
+          vx: (targetX - startX) / frames,
+          vy: (targetY - startY) / frames,
+          frames,
+          age: 0,
+          softSound,
+          color: PALETTES[Math.floor(Math.random() * PALETTES.length)][0]
+        });
+      }
+
+      /* ───────── Drawing Helpers ───────── */
+      function drawButterfly(b, t) {
+        b.phase += b.flapSpd;
+        const flap = 0.28 + 0.72 * Math.abs(Math.cos(b.phase));
+        const angle = Math.atan2(b.vy, b.vx) + Math.PI / 2;
+
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(angle * 0.45);
+        ctx.globalAlpha = b.alpha;
+        ctx.shadowColor = b.theme.a;
+        ctx.shadowBlur = 12;
+
+        const s = b.size;
+        // Upper wings
+        ctx.fillStyle = b.theme.a;
+        ctx.beginPath();
+        ctx.ellipse(-s * 0.48 * flap, -s * 0.18, s * 0.52 * flap, s * 0.38, -0.35, 0, Math.PI * 2);
+        ctx.ellipse(s * 0.48 * flap, -s * 0.18, s * 0.52 * flap, s * 0.38, 0.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Lower wings
+        ctx.fillStyle = b.theme.b;
+        ctx.beginPath();
+        ctx.ellipse(-s * 0.34 * flap, s * 0.28, s * 0.34 * flap, s * 0.28, 0.3, 0, Math.PI * 2);
+        ctx.ellipse(s * 0.34 * flap, s * 0.28, s * 0.34 * flap, s * 0.28, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Body
+        ctx.fillStyle = '#fff5e4';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, s * 0.09, s * 0.42, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      /* ───────── Main Render Loop ───────── */
       function frame(now) {
         ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
         ctx.clearRect(0, 0, W, H);
         const t = now * 0.001;
 
+        // Stars
         for (const s of stars) {
-          const a = s.a * (0.5 + 0.5 * Math.sin(t * s.s + s.p));
-          ctx.fillStyle = `rgba(255, 226, 214, ${a.toFixed(3)})`;
+          const a = s.a * (0.45 + 0.55 * Math.sin(t * s.s + s.p));
+          ctx.fillStyle = `rgba(255, 240, 224, ${a.toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        for (let i = sparks.length - 1; i >= 0; i--) {
-          const p = sparks[i];
-          p.x += p.vx;
+        if (started) {
+          if (Math.random() < 0.18) spawnGlitter();
+          if (Math.random() < 0.07) spawnPetal();
+        } else if (Math.random() < 0.04) {
+          spawnGlitter();
+        }
+
+        // Glitter
+        for (let i = glitters.length - 1; i >= 0; i--) {
+          const g = glitters[i];
+          g.x += g.vx + Math.sin(t * 2 + g.phase) * 0.2;
+          g.y += g.vy;
+          if (g.y > H + 12) {
+            glitters.splice(i, 1);
+            continue;
+          }
+          const a = 0.28 + 0.65 * Math.abs(Math.sin(t * 4.2 + g.phase));
+          ctx.fillStyle = `rgba(${g.color}, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Rose Petals
+        for (let i = petals.length - 1; i >= 0; i--) {
+          const p = petals[i];
+          p.x += p.vx + Math.sin(t * 1.4 + p.tilt) * 0.35;
           p.y += p.vy;
-          p.vy += 0.09;
-          p.life -= p.decay;
-          if (p.life <= 0) {
+          p.rot += p.vr;
+          p.tilt += 0.03;
+          if (p.y > H + 20) {
+            petals.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.cos(p.tilt)));
+          ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.bezierCurveTo(p.size, -p.size * 0.6, p.size, p.size * 0.7, 0, p.size);
+          ctx.bezierCurveTo(-p.size, p.size * 0.7, -p.size, -p.size * 0.6, 0, -p.size);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Shockwave Rings
+        for (let i = rings.length - 1; i >= 0; i--) {
+          const r = rings[i];
+          r.r += (r.maxR - r.r) * 0.1;
+          r.alpha *= 0.91;
+          if (r.alpha < 0.02) {
+            rings.splice(i, 1);
+            continue;
+          }
+          ctx.strokeStyle = `rgba(${r.color}, ${r.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Rising Rockets
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const rk = rockets[i];
+          const px = rk.x;
+          const py = rk.y;
+          rk.x += rk.vx;
+          rk.y += rk.vy;
+          rk.age += 1;
+
+          ctx.strokeStyle = `rgba(${rk.color}, 0.8)`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(rk.x, rk.y);
+          ctx.stroke();
+
+          if (rk.age >= rk.frames) {
+            explodeFirework(rk.x, rk.y, rk.softSound);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // Firework Sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.px = sp.x;
+          sp.py = sp.y;
+          sp.vx *= 0.968;
+          sp.vy = sp.vy * 0.968 + 0.042;
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.life -= sp.decay;
+
+          if (sp.life <= 0) {
             sparks.splice(i, 1);
             continue;
           }
-          ctx.fillStyle = `rgba(${p.color}, ${p.life.toFixed(3)})`;
+
+          const flicker = sp.twinkle ? (0.45 + 0.55 * Math.sin(t * 28 + i)) : 1;
+          const a = Math.max(0, sp.life * flicker);
+
+          ctx.strokeStyle = `rgba(${sp.color}, ${(a * 0.72).toFixed(3)})`;
+          ctx.lineWidth = sp.r * 0.9;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+          ctx.moveTo(sp.px, sp.py);
+          ctx.lineTo(sp.x, sp.y);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(${sp.color}, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r * 0.75, 0, Math.PI * 2);
           ctx.fill();
+        }
+
+        // Butterflies
+        for (let i = butterflies.length - 1; i >= 0; i--) {
+          const b = butterflies[i];
+          b.alpha = Math.min(0.92, b.alpha + 0.015);
+          b.x += b.vx;
+          b.y += b.vy + Math.sin(t * 1.9 + b.driftSeed) * 0.45;
+          drawButterfly(b, t);
+
+          if (b.x < -60 || b.x > W + 60 || b.y < -60) {
+            butterflies.splice(i, 1);
+            if (started) spawnButterfly();
+          }
         }
 
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
 
-      /* ───────── Machine Logic ───────── */
-      function openCard(idx) {
-        const cap = CAPSULES[idx];
-        capBadge.textContent = cap.emoji;
-        revealTag.textContent = cap.tag;
-        revealTitle.textContent = cap.title;
-        revealBody.textContent = cap.body;
-        revealCard.classList.toggle('golden', cap.golden);
-        collectBtn.textContent = cap.golden ? 'Close' : (idx < CAPSULES.length - 1 && !dots[idx + 1].classList.contains('unlocked') ? 'Keep & Next' : 'Close');
-        revealOverlay.classList.add('open');
-        collectBtn.focus();
-      }
+      /* ───────── Celebration Trigger ───────── */
+      function startCelebration() {
+        if (started) return;
+        started = true;
 
-      function closeCard() {
-        revealOverlay.classList.remove('open');
-        trayCapsule.classList.remove('dropped');
-        if (nextIdx >= CAPSULES.length) {
-          machineWrap.classList.add('empty');
-          turnBtn.disabled = true;
-          hintText.textContent = 'Tap any dot above to reread';
-          refillBtn.classList.add('show');
-        } else {
-          turnBtn.focus();
+        intro.classList.add('hidden');
+        wishWrap.classList.add('show');
+
+        playShimmerChime();
+
+        // Choreographed opening fireworks + butterflies
+        explodeFirework(W * 0.5, H * 0.28, false);
+        setTimeout(() => launchRocket(W * 0.22, H * 0.22, true), 180);
+        setTimeout(() => launchRocket(W * 0.78, H * 0.24, true), 380);
+        setTimeout(() => launchRocket(W * 0.5, H * 0.16, true), 650);
+
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => spawnButterfly(W * (0.2 + Math.random() * 0.6), H * (0.35 + Math.random() * 0.35)), i * 240);
         }
+        for (let i = 0; i < 12; i++) spawnPetal();
+        for (let i = 0; i < 24; i++) spawnGlitter();
+
+        autoTimer = setInterval(() => {
+          if (document.hidden) return;
+          launchRocket(undefined, undefined, true);
+          if (butterflies.length < 5) spawnButterfly();
+        }, 2100);
       }
 
-      function dispense() {
-        if (busy || nextIdx >= CAPSULES.length) return;
-        busy = true;
-        machineWrap.classList.add('busy');
-
-        const idx = nextIdx;
-        const cap = CAPSULES[idx];
-
-        // 1. Spin dial + rattle dome
-        dialAngle += 360;
-        dialGroup.style.transform = `rotate(${dialAngle}deg)`;
-        machineWrap.classList.remove('rattle');
-        void machineWrap.offsetWidth;
-        machineWrap.classList.add('rattle');
-        playTurnSound();
-
-        // 2. Remove capsule from dome & drop into chute
-        setTimeout(() => {
-          domeCaps[idx].classList.add('gone');
-          trayCapTop.setAttribute('fill', cap.color);
-          trayCapsule.classList.add('dropped');
-          playDropSound();
-        }, 260);
-
-        // 3. Pop open card + burst
-        setTimeout(() => {
-          nextIdx += 1;
-          dots[idx].classList.add('unlocked');
-          dots[idx].style.background = `${cap.color}33`;
-          playPopSound(cap.golden);
-
-          const rect = machineWrap.getBoundingClientRect();
-          burst(rect.left + rect.width / 2, rect.top + rect.height * 0.65, cap.golden);
-
-          openCard(idx);
-          busy = false;
-          machineWrap.classList.remove('busy');
-
-          const left = CAPSULES.length - nextIdx;
-          hintText.textContent = left > 0 ? `${left} left — tap the dial` : '';
-        }, 680);
-      }
-
-      turnBtn.addEventListener('click', dispense);
-
-      dots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-          const idx = Number(dot.dataset.idx);
-          if (!dot.classList.contains('unlocked') || busy) return;
-          playPopSound(CAPSULES[idx].golden);
-          openCard(idx);
-        });
+      sparkBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startCelebration();
       });
 
-      collectBtn.addEventListener('click', closeCard);
-
-      revealOverlay.addEventListener('click', (e) => {
-        if (e.target === revealOverlay) closeCard();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && revealOverlay.classList.contains('open')) {
-          closeCard();
-        }
-      });
-
-      refillBtn.addEventListener('click', () => {
-        nextIdx = 0;
-        machineWrap.classList.remove('empty');
-        turnBtn.disabled = false;
-        refillBtn.classList.remove('show');
-        hintText.textContent = 'Tap the dial';
-        domeCaps.forEach(c => c.classList.remove('gone'));
-        dots.forEach(d => {
-          d.classList.remove('unlocked');
-          d.style.background = '';
-        });
-        tone(520, 0.08, 'sine', 0.06, 680);
-        turnBtn.focus();
+      // Tap anywhere after reveal to launch crackers + flutter a butterfly
+      document.addEventListener('pointerdown', (e) => {
+        if (!started) return;
+        if (e.target.closest('#soundBtn')) return;
+        explodeFirework(e.clientX, e.clientY, false);
+        if (Math.random() < 0.45) spawnButterfly(e.clientX, e.clientY);
       });
     })();
   </script>
