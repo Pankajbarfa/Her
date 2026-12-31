@@ -363,19 +363,6 @@
       margin-top: 8px;
       color: #ffe5b4;
     }
-
-    .tap-sky-hint {
-      margin-top: 16px;
-      font-size: 0.76rem;
-      letter-spacing: 0.06em;
-      color: rgba(255, 224, 210, 0.55);
-      opacity: 0;
-      transition: opacity 1s ease 1.8s;
-    }
-
-    .wish-wrap.show .tap-sky-hint {
-      opacity: 1;
-    }
   </style>
 </head>
 
@@ -467,7 +454,7 @@
         <span class="orb-sub">31 Dec · Midnight</span>
         <span class="orb-year">2027</span>
       </button>
-      <p class="intro-hint">Tap to light the sky</p>
+      <p class="intro-hint">Tap anywhere to light the sky</p>
     </div>
 
     <!-- Poetic New Year Card -->
@@ -500,7 +487,6 @@
           <span class="gold-line">Here’s to every midnight ahead of us.</span>
         </p>
       </div>
-      <div class="tap-sky-hint">Tap anywhere for more fireworks</div>
     </section>
   </main>
 
@@ -608,6 +594,10 @@
           });
         } catch (_) { }
       }
+
+      soundBtn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+      });
 
       soundBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -929,7 +919,7 @@
       requestAnimationFrame(frame);
 
       /* ───────── Celebration Trigger ───────── */
-      function startCelebration() {
+      function startCelebration(tapX, tapY) {
         if (started) return;
         started = true;
 
@@ -939,7 +929,7 @@
         playShimmerChime();
 
         // Choreographed opening fireworks + butterflies
-        explodeFirework(W * 0.5, H * 0.28, false);
+        explodeFirework(tapX ?? W * 0.5, tapY ?? H * 0.28, false);
         setTimeout(() => launchRocket(W * 0.22, H * 0.22, true), 180);
         setTimeout(() => launchRocket(W * 0.78, H * 0.24, true), 380);
         setTimeout(() => launchRocket(W * 0.5, H * 0.16, true), 650);
@@ -957,15 +947,20 @@
         }, 2100);
       }
 
+      // Keyboard activation on the center orb
       sparkBtn.addEventListener('click', (e) => {
+        if (started) return;
         e.stopPropagation();
-        startCelebration();
+        startCelebration(W * 0.5, H * 0.28);
       });
 
-      // Tap anywhere after reveal to launch crackers + flutter a butterfly
+      // Tap anywhere on the screen to start, or launch crackers afterward
       document.addEventListener('pointerdown', (e) => {
-        if (!started) return;
         if (e.target.closest('#soundBtn')) return;
+        if (!started) {
+          startCelebration(e.clientX, e.clientY);
+          return;
+        }
         explodeFirework(e.clientX, e.clientY, false);
         if (Math.random() < 0.45) spawnButterfly(e.clientX, e.clientY);
       });
