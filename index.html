@@ -2,967 +2,1938 @@
 <html lang="en">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Happy New Year 2027</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
-    rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Love is Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #080412;
-      --bg-mid: #130619;
-      --bg-bot: #1e0818;
-      --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --gold: #ffe2a8;
-      --rose: #ff9ebb;
-      --cream: #fff7f2;
+      --paper: #fffaf2;
+      --paper-dot: #e8dccb;
+      --ink: #2b2429;
+      --pink: #ff5c8a;
+      --pink-soft: #ffc2d4;
+      --blush: #ff6b8b;
+      --coral: #ff7a59;
+      --gold: #ffbe3b;
+      --mint: #4ecdc4;
+      --violet: #7b61ff;
+      --shadow: rgba(43, 36, 41, 0.14);
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
     html,
     body {
       margin: 0;
+      padding: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 30%, rgba(164, 34, 78, 0.22) 0%, transparent 56%),
-        radial-gradient(circle at 50% 82%, rgba(255, 190, 120, 0.1) 0%, transparent 55%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%);
-      font-family: var(--sans);
-      color: var(--cream);
-      user-select: none;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(255, 194, 212, 0.28), transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(255, 222, 166, 0.26), transparent 44%),
+        radial-gradient(var(--paper-dot) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      font-family: 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif;
+      color: var(--ink);
       touch-action: manipulation;
+      cursor: pointer;
     }
 
-    #fx {
+    #fx-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 2;
-    }
-
-    /* Subtle corner roses framing the midnight sky */
-    .rose-corner {
-      position: fixed;
-      bottom: -14px;
-      width: clamp(135px, 34vw, 225px);
-      height: auto;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.72;
-      filter: drop-shadow(0 0 24px rgba(210, 38, 78, 0.28));
-      animation: roseSway 7s ease-in-out infinite alternate;
-    }
-
-    .rose-corner.left {
-      left: -16px;
-      transform-origin: bottom left;
-    }
-
-    .rose-corner.right {
-      right: -16px;
-      transform: scaleX(-1);
-      transform-origin: bottom right;
-      animation-name: roseSwayRight;
-      animation-delay: -3.5s;
-    }
-
-    @keyframes roseSway {
-      from {
-        transform: rotate(-1.5deg) scale(1);
-      }
-
-      to {
-        transform: rotate(2deg) scale(1.02);
-      }
-    }
-
-    @keyframes roseSwayRight {
-      from {
-        transform: scaleX(-1) rotate(-1.5deg) scale(1);
-      }
-
-      to {
-        transform: scaleX(-1) rotate(2deg) scale(1.02);
-      }
-    }
-
-    .sound-btn {
-      position: fixed;
-      top: max(14px, env(safe-area-inset-top));
-      right: max(14px, env(safe-area-inset-right));
       z-index: 20;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 226, 195, 0.18);
-      background: rgba(18, 8, 22, 0.52);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: rgba(255, 234, 218, 0.82);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
-    .sound-btn:active {
-      transform: scale(0.92);
-    }
-
-    .sound-btn.muted {
-      opacity: 0.45;
-    }
-
-    .stage {
+    .app {
       position: relative;
-      z-index: 4;
       width: 100%;
       height: 100%;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-    }
-
-    /* ───────── Opening Midnight Trigger ───────── */
-    .intro {
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      gap: 18px;
-      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      justify-content: space-between;
+      padding: clamp(12px, 3vw, 24px);
+      z-index: 10;
     }
 
-    .intro.hidden {
-      opacity: 0;
-      transform: scale(1.08);
-      pointer-events: none;
-      position: absolute;
+    /* Top Game HUD */
+    .hud {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 30;
     }
 
-    .spark-btn {
+    .love-panel {
+      flex: 1;
+      max-width: 440px;
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 10px 16px 12px;
+      box-shadow: 4px 5px 0 var(--ink);
+      transition: transform 0.14s cubic-bezier(0.2, 1.5, 0.4, 1);
+    }
+
+    .love-panel.bump {
+      transform: scale(1.04) rotate(-0.7deg);
+    }
+
+    .love-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .love-score {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fredoka', 'Comic Sans MS', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.15rem, 3.2vw, 1.45rem);
+      line-height: 1;
+    }
+
+    .heart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      font-size: 1.25rem;
+      transform-origin: center;
+      transition: transform 0.15s ease;
+    }
+
+    .heart-badge.pulse {
+      animation: heartPop 0.32s cubic-bezier(0.2, 1.8, 0.4, 1);
+    }
+
+    @keyframes heartPop {
+      0% {
+        transform: scale(1);
+      }
+
+      45% {
+        transform: scale(1.48) rotate(-10deg);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .rank-pill {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(0.75rem, 2.2vw, 0.88rem);
+      font-weight: 600;
+      background: #ffe3ec;
+      color: #c92a5b;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 16px;
+      background: #f3ece2;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
       position: relative;
-      width: clamp(148px, 38vw, 182px);
-      height: clamp(148px, 38vw, 182px);
-      border-radius: 50%;
-      border: 1px solid rgba(255, 226, 168, 0.36);
-      background:
-        radial-gradient(circle at 38% 32%, rgba(255, 230, 175, 0.24) 0%, rgba(255, 130, 165, 0.12) 48%, rgba(16, 6, 20, 0.72) 100%);
-      box-shadow:
-        0 0 42px rgba(255, 198, 128, 0.24),
-        inset 0 0 26px rgba(255, 210, 160, 0.14);
-      color: var(--cream);
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff8fab 0%, #ff5c8a 55%, #ff3366 100%);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .meter-fill::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 6px;
+      right: 6px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .combo-badge {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      background: var(--gold);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 6px 12px;
+      box-shadow: 3px 4px 0 var(--ink);
+      opacity: 0;
+      transform: scale(0.7) rotate(6deg);
+      transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.2, 1.6, 0.4, 1);
+      pointer-events: none;
+    }
+
+    .combo-badge.visible {
+      opacity: 1;
+      transform: scale(1) rotate(-3deg);
+    }
+
+    .hud-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      box-shadow: 3px 4px 0 var(--ink);
+      font-size: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      color: var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .hud-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 2px 0 var(--ink);
+    }
+
+    /* Arena Stage */
+    .stage-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0;
+    }
+
+    .stage-wrap.shake-light {
+      animation: shakeLight 0.22s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    .stage-wrap.shake-heavy {
+      animation: shakeHeavy 0.28s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes shakeLight {
+
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      25% {
+        transform: translate(4px, -3px) rotate(0.4deg);
+      }
+
+      55% {
+        transform: translate(-4px, 2px) rotate(-0.4deg);
+      }
+
+      80% {
+        transform: translate(2px, 1px);
+      }
+    }
+
+    @keyframes shakeHeavy {
+
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      20% {
+        transform: translate(7px, -4px) rotate(0.8deg);
+      }
+
+      45% {
+        transform: translate(-7px, 4px) rotate(-0.8deg);
+      }
+
+      70% {
+        transform: translate(4px, -2px);
+      }
+    }
+
+    svg#arena {
+      width: 100%;
+      height: auto;
+      max-height: 62vh;
+      overflow: visible;
+    }
+
+    /* Opening "Tap on screen" Prompt */
+    #tap-prompt {
+      position: fixed;
+      inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      outline: none;
-      animation: orbBreath 2.8s ease-in-out infinite;
-      transition: transform 0.2s ease, box-shadow 0.25s ease;
-    }
-
-    .spark-btn:hover {
-      box-shadow:
-        0 0 58px rgba(255, 208, 140, 0.36),
-        inset 0 0 30px rgba(255, 215, 170, 0.22);
-    }
-
-    .spark-btn:active {
-      transform: scale(0.95);
-    }
-
-    .spark-btn::after {
-      content: "";
-      position: absolute;
-      inset: -11px;
-      border-radius: 50%;
-      border: 1px dashed rgba(255, 222, 168, 0.28);
-      animation: spinSlow 24s linear infinite;
+      z-index: 40;
+      background: rgba(255, 250, 242, 0.45);
+      backdrop-filter: blur(2px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
       pointer-events: none;
     }
 
-    @keyframes orbBreath {
+    #tap-prompt.hidden {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+    }
+
+    .tap-card {
+      background: #ffffff;
+      border: 3.5px solid var(--ink);
+      border-radius: 26px;
+      padding: 18px 34px;
+      box-shadow: 6px 7px 0 var(--ink);
+      text-align: center;
+      animation: floatPrompt 1.6s ease-in-out infinite;
+    }
+
+    .tap-title {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.7rem, 5.5vw, 2.5rem);
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .tap-sub {
+      margin: 6px 0 0;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      color: #6f5d66;
+    }
+
+    @keyframes floatPrompt {
 
       0%,
       100% {
-        transform: scale(1);
+        transform: translateY(0) rotate(-1deg);
       }
 
       50% {
-        transform: scale(1.04);
+        transform: translateY(-8px) rotate(1deg);
       }
     }
 
-    @keyframes spinSlow {
-      to {
-        transform: rotate(360deg);
+    /* SVG Character Animations & Poses */
+    .doodle-line {
+      stroke: var(--ink);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #girl-rig,
+    #boy-rig {
+      transition: transform 0.14s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+
+    /* Idle Breathing */
+    #girl-body-bob {
+      animation: idleBob 1.9s ease-in-out infinite;
+      transform-origin: 225px 355px;
+    }
+
+    #boy-body-bob {
+      animation: idleBob 2.1s ease-in-out infinite reverse;
+      transform-origin: 575px 355px;
+    }
+
+    @keyframes idleBob {
+
+      0%,
+      100% {
+        transform: translateY(0px) scaleY(1);
+      }
+
+      50% {
+        transform: translateY(-3px) scaleY(1.015);
       }
     }
 
-    .orb-sub {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(255, 226, 175, 0.85);
+    /* Female Attack & Milestone Poses */
+    #girl-rig.pose-punch {
+      transform: translate(155px, -6px) rotate(8deg);
     }
 
-    .orb-year {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 600;
-      font-size: clamp(2.1rem, 7vw, 2.7rem);
-      line-height: 1;
-      background: linear-gradient(135deg, #fff6df 0%, #ffd992 52%, #ffb3c6 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-shadow: 0 0 26px rgba(255, 210, 140, 0.25);
+    #girl-rig.pose-slap {
+      transform: translate(162px, -4px) rotate(11deg);
     }
 
-    .intro-hint {
-      margin: 0;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(1.12rem, 4vw, 1.32rem);
-      color: rgba(255, 232, 224, 0.84);
-      letter-spacing: 0.02em;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    #girl-rig.pose-kick {
+      transform: translate(145px, -18px) rotate(-14deg);
     }
 
-    /* ───────── Poetic New Year Card ───────── */
-    .wish-wrap {
-      position: relative;
-      width: min(100%, 430px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
+    #girl-rig.pose-shoot {
+      transform: translate(28px, -2px) rotate(-4deg);
+    }
+
+    #girl-rig.pose-shy {
+      transition-duration: 0.25s;
+      transform: translate(14px, 2px) rotate(-4deg);
+    }
+
+    #girl-rig.pose-hug {
+      transition-duration: 0.34s;
+      transform: translate(288px, -2px) rotate(5deg);
+    }
+
+    #girl-rig.pose-slam-lift {
+      transition-duration: 0.22s;
+      transform: translate(268px, -22px) rotate(-12deg);
+    }
+
+    #girl-rig.pose-slam-finish {
+      transition-duration: 0.14s;
+      transform: translate(226px, 8px) rotate(12deg);
+    }
+
+    /* Male Recoil & Milestone Poses */
+    #boy-rig {
+      transform-origin: 575px 310px;
+    }
+
+    #boy-rig.recoil-punch {
+      transform: translate(26px, 2px) rotate(11deg) scaleX(0.94) scaleY(1.04);
+    }
+
+    #boy-rig.recoil-slap {
+      transform: translate(22px, 4px) rotate(13deg) scaleX(0.95);
+    }
+
+    #boy-rig.recoil-kick {
+      transform: translate(36px, -10px) rotate(16deg) scaleX(0.92);
+    }
+
+    #boy-rig.recoil-shoot {
+      transform: translate(16px, -3px) rotate(7deg) scaleY(0.96);
+    }
+
+    #boy-rig.pose-boy-hug {
+      transition-duration: 0.34s;
+      transform: translate(-18px, 0px) rotate(-4deg);
+    }
+
+    #boy-rig.pose-boy-lift {
+      transition-duration: 0.22s;
+      transform: translate(-12px, -68px) rotate(-26deg);
+    }
+
+    #boy-rig.pose-boy-slam {
+      transition-duration: 0.13s;
+      transform: translate(10px, 46px) rotate(86deg);
+    }
+
+    .stage-wrap.shake-slam {
+      animation: shakeSlam 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes shakeSlam {
+
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      15% {
+        transform: translate(0, 14px) rotate(1deg);
+      }
+
+      35% {
+        transform: translate(-8px, -9px) rotate(-1.2deg);
+      }
+
+      55% {
+        transform: translate(7px, 7px) rotate(0.8deg);
+      }
+
+      75% {
+        transform: translate(-4px, -3px) rotate(-0.4deg);
+      }
+    }
+
+    /* Impact Word Pop */
+    #comic-word-group {
       opacity: 0;
-      transform: translateY(18px) scale(0.95);
+      transform-origin: 485px 175px;
       pointer-events: none;
-      transition: opacity 0.9s ease 0.35s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
     }
 
-    .wish-wrap.show {
+    #comic-word-group.pop {
+      animation: comicPop 0.45s cubic-bezier(0.18, 1.55, 0.35, 1) forwards;
+    }
+
+    @keyframes comicPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.35) rotate(-12deg);
+      }
+
+      28% {
+        opacity: 1;
+        transform: scale(1.18) rotate(5deg);
+      }
+
+      70% {
+        opacity: 1;
+        transform: scale(1) rotate(-2deg);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(0.92) translateY(-16px) rotate(-4deg);
+      }
+    }
+
+    /* Speed lines & Slap arc */
+    .fx-flash {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .fx-flash.active {
+      animation: quickFlash 0.24s ease-out forwards;
+    }
+
+    @keyframes quickFlash {
+      0% {
+        opacity: 0.95;
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+    /* Floating speech/love quote */
+    .speech-bubble {
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.2, 1.4, 0.4, 1);
+      transform: translateY(6px) scale(0.9);
+      transform-origin: 575px 100px;
+    }
+
+    #girl-speech {
+      transform-origin: 225px 100px;
+    }
+
+    .speech-bubble.show {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
 
-    .wish-card {
-      position: relative;
-      width: 100%;
-      padding: clamp(30px, 6vw, 42px) clamp(22px, 5.5vw, 34px) clamp(26px, 5vw, 34px);
-      border-radius: 28px;
-      background: linear-gradient(168deg, rgba(36, 14, 34, 0.56) 0%, rgba(16, 6, 20, 0.72) 100%);
-      border: 1px solid rgba(255, 224, 180, 0.22);
-      box-shadow:
-        0 26px 70px rgba(0, 0, 0, 0.62),
-        0 0 50px rgba(255, 175, 145, 0.1),
-        inset 0 1px 0 rgba(255, 245, 230, 0.16);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    /* Shy blush pulse */
+    #boy-blush-flare,
+    #girl-blush-shy {
+      opacity: 0;
+      transition: opacity 0.14s ease;
     }
 
-    /* Perched glowing butterfly at card crown */
-    .crown-butterfly {
-      position: absolute;
-      top: -22px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 48px;
-      height: 40px;
-      filter: drop-shadow(0 0 14px rgba(255, 214, 148, 0.65));
-      animation: flutterCrown 3.2s ease-in-out infinite;
+    #boy-blush-flare.active,
+    #girl-blush-shy.active {
+      opacity: 1;
     }
 
-    @keyframes flutterCrown {
+    #fx-slam-shockwave {
+      opacity: 0;
+      transform-origin: 590px 365px;
+      pointer-events: none;
+    }
 
-      0%,
+    #fx-slam-shockwave.active {
+      animation: slamShock 0.55s ease-out forwards;
+    }
+
+    @keyframes slamShock {
+      0% {
+        opacity: 1;
+        transform: scale(0.4);
+      }
+
+      45% {
+        opacity: 0.95;
+        transform: scale(1.08);
+      }
+
       100% {
-        transform: translateX(-50%) translateY(0px) scaleX(1);
+        opacity: 0;
+        transform: scale(1.32);
       }
-
-      25% {
-        transform: translateX(-50%) translateY(-3px) scaleX(0.84);
-      }
-
-      50% {
-        transform: translateX(-50%) translateY(0px) scaleX(1);
-      }
-
-      75% {
-        transform: translateX(-50%) translateY(-2px) scaleX(0.88);
-      }
-    }
-
-    .year-pill {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 226, 168, 0.3);
-      background: rgba(255, 217, 142, 0.08);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .wish-title {
-      margin: 14px 0 14px;
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: clamp(2.15rem, 7.6vw, 2.95rem);
-      line-height: 1.05;
-      background: linear-gradient(135deg, #fffaf2 0%, #ffe0a6 52%, #ffb2c8 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .divider {
-      width: 68px;
-      height: 1px;
-      margin: 0 auto 16px;
-      background: linear-gradient(90deg, transparent, rgba(255, 222, 168, 0.65), transparent);
-    }
-
-    .poem {
-      margin: 0 auto;
-      max-width: 31ch;
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 500;
-      font-size: clamp(1.18rem, 4.1vw, 1.38rem);
-      line-height: 1.62;
-      color: rgba(255, 240, 232, 0.94);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-    }
-
-    .poem span {
-      display: block;
-    }
-
-    .poem .gold-line {
-      margin-top: 8px;
-      color: #ffe5b4;
     }
   </style>
 </head>
 
 <body>
-  <canvas id="fx" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas"></canvas>
 
-  <!-- Corner Velvet Roses -->
-  <svg class="rose-corner left" viewBox="0 0 220 200" aria-hidden="true">
-    <defs>
-      <radialGradient id="roseOuter" cx="45%" cy="40%" r="65%">
-        <stop offset="0%" stop-color="#ff6b8b" />
-        <stop offset="55%" stop-color="#c21f45" />
-        <stop offset="100%" stop-color="#5e0b22" />
-      </radialGradient>
-      <radialGradient id="roseInner" cx="42%" cy="38%" r="65%">
-        <stop offset="0%" stop-color="#ff9ab3" />
-        <stop offset="60%" stop-color="#db2e58" />
-        <stop offset="100%" stop-color="#7c102e" />
-      </radialGradient>
-      <linearGradient id="leafGold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#4e6b4e" />
-        <stop offset="100%" stop-color="#1e3124" />
-      </linearGradient>
-    </defs>
-    <!-- Leaves -->
-    <path d="M40 165 C10 120, 35 80, 78 96 C62 128, 52 150, 40 165 Z" fill="url(#leafGold)" opacity="0.9" />
-    <path d="M110 175 C135 135, 178 130, 194 162 C164 176, 134 180, 110 175 Z" fill="url(#leafGold)" opacity="0.85" />
-    <path d="M72 130 C64 78, 102 48, 128 78 C110 105, 92 120, 72 130 Z" fill="url(#leafGold)" opacity="0.75" />
-    <!-- Main Rose Bloom -->
-    <g transform="translate(82 138)">
-      <circle cx="0" cy="0" r="46" fill="url(#roseOuter)" />
-      <path d="M-40 -10 C-44 -42, -8 -52, 16 -36 C36 -22, 42 12, 18 32 C-6 48, -36 30, -40 -10 Z"
-        fill="url(#roseOuter)" stroke="rgba(255,180,200,0.22)" stroke-width="1" />
-      <path d="M-28 4 C-30 -24, 0 -36, 20 -20 C34 -8, 28 22, 4 28 C-16 32, -26 20, -28 4 Z"
-        fill="url(#roseInner)" stroke="rgba(255,205,220,0.28)" stroke-width="1" />
-      <path d="M-14 -4 C-16 -18, 4 -22, 14 -10 C20 0, 12 16, -2 15 C-12 14, -14 4, -14 -4 Z" fill="#ff7597"
-        opacity="0.85" />
-      <path d="M-5 -3 C-5 -10, 6 -10, 7 -2 C8 5, -2 8, -5 -3 Z" fill="#ffc2d1" opacity="0.9" />
-    </g>
-    <!-- Smaller Side Bud -->
-    <g transform="translate(148 166) scale(0.62)">
-      <circle cx="0" cy="0" r="38" fill="url(#roseOuter)" />
-      <path d="M-26 2 C-28 -20, 2 -32, 18 -16 C28 -4, 22 18, 2 24 C-14 28, -24 16, -26 2 Z"
-        fill="url(#roseInner)" />
-      <path d="M-10 -2 C-10 -12, 6 -14, 10 -4 C12 4, 2 10, -10 -2 Z" fill="#ff8fab" />
-    </g>
-  </svg>
-
-  <svg class="rose-corner right" viewBox="0 0 220 200" aria-hidden="true">
-    <path d="M40 165 C10 120, 35 80, 78 96 C62 128, 52 150, 40 165 Z" fill="url(#leafGold)" opacity="0.9" />
-    <path d="M110 175 C135 135, 178 130, 194 162 C164 176, 134 180, 110 175 Z" fill="url(#leafGold)" opacity="0.85" />
-    <path d="M72 130 C64 78, 102 48, 128 78 C110 105, 92 120, 72 130 Z" fill="url(#leafGold)" opacity="0.75" />
-    <g transform="translate(82 138)">
-      <circle cx="0" cy="0" r="46" fill="url(#roseOuter)" />
-      <path d="M-40 -10 C-44 -42, -8 -52, 16 -36 C36 -22, 42 12, 18 32 C-6 48, -36 30, -40 -10 Z"
-        fill="url(#roseOuter)" stroke="rgba(255,180,200,0.22)" stroke-width="1" />
-      <path d="M-28 4 C-30 -24, 0 -36, 20 -20 C34 -8, 28 22, 4 28 C-16 32, -26 20, -28 4 Z"
-        fill="url(#roseInner)" stroke="rgba(255,205,220,0.28)" stroke-width="1" />
-      <path d="M-14 -4 C-16 -18, 4 -22, 14 -10 C20 0, 12 16, -2 15 C-12 14, -14 4, -14 -4 Z" fill="#ff7597"
-        opacity="0.85" />
-      <path d="M-5 -3 C-5 -10, 6 -10, 7 -2 C8 5, -2 8, -5 -3 Z" fill="#ffc2d1" opacity="0.9" />
-    </g>
-    <g transform="translate(148 166) scale(0.62)">
-      <circle cx="0" cy="0" r="38" fill="url(#roseOuter)" />
-      <path d="M-26 2 C-28 -20, 2 -32, 18 -16 C28 -4, 22 18, 2 24 C-14 28, -24 16, -26 2 Z"
-        fill="url(#roseInner)" />
-      <path d="M-10 -2 C-10 -12, 6 -14, 10 -4 C12 4, 2 10, -10 -2 Z" fill="#ff8fab" />
-    </g>
-  </svg>
-
-  <button id="soundBtn" class="sound-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
-    <svg id="soundOn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-    </svg>
-    <svg id="soundOff" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-      <line x1="23" y1="9" x2="17" y2="15"></line>
-      <line x1="17" y1="9" x2="23" y2="15"></line>
-    </svg>
-  </button>
-
-  <main class="stage">
-    <!-- Opening Prompt -->
-    <div id="intro" class="intro">
-      <button id="sparkBtn" class="spark-btn" type="button" aria-label="Tap to welcome 2027">
-        <span class="orb-sub">31 Dec · Midnight</span>
-        <span class="orb-year">2027</span>
-      </button>
-      <p class="intro-hint">Tap anywhere to light the sky</p>
+  <!-- Opening Prompt -->
+  <div id="tap-prompt" aria-live="polite">
+    <div class="tap-card">
+      <p class="tap-title">Tap on screen</p>
     </div>
+  </div>
 
-    <!-- Poetic New Year Card -->
-    <section id="wishWrap" class="wish-wrap" aria-live="polite">
-      <div class="wish-card">
-        <!-- Perched Butterfly Accent -->
-        <svg class="crown-butterfly" viewBox="0 0 64 52" aria-hidden="true">
-          <defs>
-            <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ffe5a8" />
-              <stop offset="55%" stop-color="#ff9ebb" />
-              <stop offset="100%" stop-color="#a2d9ff" />
-            </linearGradient>
-          </defs>
-          <path d="M32 26 C22 6, 4 6, 6 22 C8 32, 22 33, 32 28 Z" fill="url(#wingGrad)" opacity="0.92" />
-          <path d="M32 26 C42 6, 60 6, 58 22 C56 32, 42 33, 32 28 Z" fill="url(#wingGrad)" opacity="0.92" />
-          <path d="M32 28 C22 31, 14 43, 21 46 C27 48, 31 38, 32 30 Z" fill="url(#wingGrad)" opacity="0.82" />
-          <path d="M32 28 C42 31, 50 43, 43 46 C37 48, 33 38, 32 30 Z" fill="url(#wingGrad)" opacity="0.82" />
-          <ellipse cx="32" cy="29" rx="1.8" ry="8" fill="#fff4df" />
-        </svg>
-
-        <span class="year-pill">2026 → 2027</span>
-        <h1 class="wish-title">Happy New Year</h1>
-        <div class="divider" aria-hidden="true"></div>
-
-        <p class="poem">
-          <span>Thank you for making my December so beautiful.</span>
-          <span>Welcoming a brand new year with you</span>
-          <span>is the best gift I could ever ask for.</span>
-          <span class="gold-line">Here’s to every midnight ahead of us.</span>
-        </p>
+  <div class="app">
+    <!-- Top Game HUD -->
+    <header class="hud">
+      <div class="love-panel" id="love-panel">
+        <div class="love-top">
+          <div class="love-score">
+            <span class="heart-badge" id="heart-badge">❤️</span>
+            <span>Love: <span id="love-count">0</span></span>
+          </div>
+          <span class="rank-pill" id="rank-pill">Teasing Mode • Hug at 100</span>
+        </div>
+        <div class="meter-track" aria-label="Love meter">
+          <div class="meter-fill" id="meter-fill"></div>
+        </div>
       </div>
-    </section>
-  </main>
+
+      <div class="hud-right">
+        <div class="combo-badge" id="combo-badge">x2 COMBO!</div>
+        <button type="button" class="hud-btn no-hit" id="sound-btn" title="Toggle Sound"
+          aria-label="Toggle Sound">🔊</button>
+        <button type="button" class="hud-btn no-hit" id="reset-btn" title="Reset Game"
+          aria-label="Reset Game">↺</button>
+      </div>
+    </header>
+
+    <!-- Main Doodle Stage -->
+    <main class="stage-wrap" id="stage-wrap">
+      <svg id="arena" viewBox="0 0 800 430" xmlns="http://www.w3.org/2000/svg">
+        <!-- Notebook Ground & Doodles -->
+        <path d="M 90 368 Q 400 374 710 366" fill="none" stroke="#d5c6b3" stroke-width="3.5" stroke-linecap="round"
+          stroke-dasharray="10 8" />
+        <ellipse id="girl-shadow" cx="225" cy="368" rx="56" ry="11" fill="rgba(43,36,41,0.12)" />
+        <ellipse id="boy-shadow" cx="575" cy="368" rx="56" ry="11" fill="rgba(43,36,41,0.12)" />
+
+        <!-- Subtle doodle hearts / stars in background -->
+        <path
+          d="M 118 112 C 118 104 106 104 106 112 C 106 119 118 126 118 126 C 118 126 130 119 130 112 C 130 104 118 104 118 112 Z"
+          fill="none" stroke="#f0c8d3" stroke-width="2.5" />
+        <path d="M 692 92 L 696 102 L 706 104 L 698 111 L 700 121 L 692 116 L 684 121 L 686 111 L 678 104 L 688 102 Z"
+          fill="none" stroke="#ebd5a7" stroke-width="2.5" stroke-linejoin="round" />
+
+        <!-- ================= FEMALE DOODLE CHARACTER ================= -->
+        <g id="girl-rig">
+          <g id="girl-body-bob">
+            <!-- Back ponytail hair -->
+            <path d="M 188 158 C 154 148 142 184 156 212 C 166 205 178 194 186 178 Z" fill="#3a2a33" class="doodle-line"
+              stroke-width="4" />
+            <!-- Cute hair bow -->
+            <path d="M 186 155 L 172 146 L 175 162 Z M 186 155 L 198 143 L 196 159 Z" fill="#ff5c8a" class="doodle-line"
+              stroke-width="3" />
+
+            <!-- Back Arm -->
+            <path id="girl-arm-back" d="M 212 222 Q 186 244 198 266" fill="none" class="doodle-line" stroke-width="5" />
+            <circle id="girl-hand-back" cx="198" cy="268" r="7" fill="#ffe1cf" class="doodle-line" stroke-width="3.5" />
+
+            <!-- Back Leg -->
+            <path id="girl-leg-back" d="M 214 300 L 204 356" fill="none" class="doodle-line" stroke-width="5.5" />
+            <path id="girl-shoe-back" d="M 197 356 Q 208 352 218 358 Q 214 366 196 365 Z" fill="#ff5c8a"
+              class="doodle-line" stroke-width="3.5" />
+
+            <!-- Front Leg (normal vs kick) -->
+            <g id="girl-leg-front-normal">
+              <path d="M 238 300 L 246 356" fill="none" class="doodle-line" stroke-width="5.5" />
+              <path d="M 240 356 Q 254 352 264 358 Q 259 366 239 365 Z" fill="#ff5c8a" class="doodle-line"
+                stroke-width="3.5" />
+            </g>
+            <g id="girl-leg-front-kick" style="display:none;">
+              <path d="M 238 292 Q 290 264 352 228" fill="none" class="doodle-line" stroke-width="6" />
+              <path d="M 346 222 Q 362 210 370 226 Q 362 238 345 234 Z" fill="#ff5c8a" class="doodle-line"
+                stroke-width="3.5" />
+            </g>
+
+            <!-- Skirt + Sweater Torso -->
+            <path d="M 198 274 L 252 274 L 260 304 Q 225 310 190 304 Z" fill="#4f5d75" class="doodle-line"
+              stroke-width="4" />
+            <path d="M 198 214 Q 225 208 250 214 L 254 276 Q 225 280 196 276 Z" fill="#ff8fab" class="doodle-line"
+              stroke-width="4" />
+            <!-- Cute star doodle on sweater -->
+            <path
+              d="M 225 236 L 228 243 L 235 244 L 229 249 L 231 256 L 225 252 L 219 256 L 221 249 L 215 244 L 222 243 Z"
+              fill="#fff59d" class="doodle-line" stroke-width="2.5" />
+
+            <!-- Head -->
+            <ellipse cx="226" cy="172" rx="38" ry="36" fill="#ffe1cf" class="doodle-line" stroke-width="4" />
+            <!-- Hair Cap & Bangs -->
+            <path d="M 188 168 C 188 134 252 128 264 162 C 254 148 238 148 228 156 C 218 146 202 150 188 168 Z"
+              fill="#3a2a33" class="doodle-line" stroke-width="3.8" />
+
+            <!-- Girl Eyes: Idle -->
+            <g id="girl-eyes-idle">
+              <circle cx="220" cy="172" r="3.6" fill="#2b2429" />
+              <circle cx="243" cy="172" r="3.6" fill="#2b2429" />
+              <!-- Playful teasing brows -->
+              <path d="M 213 163 L 226 165" fill="none" class="doodle-line" stroke-width="2.8" />
+              <path d="M 237 165 L 249 162" fill="none" class="doodle-line" stroke-width="2.8" />
+            </g>
+            <!-- Girl Eyes: Attack / Fierce Wink -->
+            <g id="girl-eyes-attack" style="display:none;">
+              <path d="M 214 170 L 224 173 L 214 176" fill="none" class="doodle-line" stroke-width="3" />
+              <circle cx="244" cy="172" r="3.8" fill="#2b2429" />
+              <path d="M 212 162 L 225 166" fill="none" class="doodle-line" stroke-width="3" />
+              <path d="M 238 166 L 251 161" fill="none" class="doodle-line" stroke-width="3" />
+            </g>
+            <!-- Girl Eyes: Shy / Embarrassed (> <) -->
+            <g id="girl-eyes-shy" style="display:none;">
+              <path d="M 214 168 L 224 173 L 214 177" fill="none" class="doodle-line" stroke-width="3" />
+              <path d="M 248 168 L 238 173 L 248 177" fill="none" class="doodle-line" stroke-width="3" />
+              <path d="M 213 160 Q 220 156 226 161" fill="none" class="doodle-line" stroke-width="2.6" />
+              <path d="M 237 161 Q 243 156 250 160" fill="none" class="doodle-line" stroke-width="2.6" />
+            </g>
+
+            <!-- Girl Mouth -->
+            <path id="girl-mouth-idle" d="M 224 186 Q 233 193 242 185" fill="none" class="doodle-line"
+              stroke-width="3" />
+            <path id="girl-mouth-attack" d="M 223 185 Q 234 196 244 185 Z" fill="#ff5c8a" class="doodle-line"
+              stroke-width="2.8" style="display:none;" />
+            <path id="girl-mouth-shy" d="M 224 188 Q 229 184 233 188 Q 237 192 242 187" fill="none" class="doodle-line"
+              stroke-width="3" style="display:none;" />
+
+            <!-- Girl subtle cheek blush -->
+            <ellipse cx="212" cy="182" rx="5.5" ry="3" fill="#ff8fab" opacity="0.55" />
+            <ellipse cx="248" cy="182" rx="5.5" ry="3" fill="#ff8fab" opacity="0.55" />
+
+            <!-- Girl Intense Shy Blush Flare -->
+            <g id="girl-blush-shy">
+              <ellipse cx="210" cy="182" rx="13" ry="7" fill="#ff477e" opacity="0.82" />
+              <ellipse cx="248" cy="182" rx="13" ry="7" fill="#ff477e" opacity="0.82" />
+              <path d="M 201 186 L 206 178 M 207 186 L 212 178 M 213 186 L 218 178" stroke="#c9184a" stroke-width="2.2"
+                stroke-linecap="round" />
+              <path d="M 239 186 L 244 178 M 245 186 L 250 178 M 251 186 L 256 178" stroke="#c9184a" stroke-width="2.2"
+                stroke-linecap="round" />
+              <!-- Embarrassed steam squiggles -->
+              <path d="M 184 146 Q 178 137 185 130 M 266 146 Q 272 137 265 130" fill="none" stroke="#ff477e"
+                stroke-width="2.8" stroke-linecap="round" />
+            </g>
+
+            <!-- Front Arm Variants -->
+            <!-- 1. Idle Arm -->
+            <g id="girl-arm-idle">
+              <path d="M 244 222 Q 266 240 258 260" fill="none" class="doodle-line" stroke-width="5" />
+              <circle cx="258" cy="262" r="7.5" fill="#ffe1cf" class="doodle-line" stroke-width="3.5" />
+            </g>
+
+            <!-- 2. Punch Arm (Big comic fist!) -->
+            <g id="girl-arm-punch" style="display:none;">
+              <path d="M 246 226 L 348 220" fill="none" class="doodle-line" stroke-width="6" />
+              <rect x="342" y="204" width="32" height="28" rx="11" fill="#ffe1cf" class="doodle-line"
+                stroke-width="4" />
+              <path d="M 354 206 L 354 218 M 363 206 L 363 218" fill="none" class="doodle-line" stroke-width="2.5" />
+            </g>
+
+            <!-- 3. Slap Arm (Extended open palm!) -->
+            <g id="girl-arm-slap" style="display:none;">
+              <path d="M 246 222 Q 298 194 344 198" fill="none" class="doodle-line" stroke-width="5.5" />
+              <path d="M 342 195 L 364 184 M 344 198 L 368 195 M 344 202 L 366 206 M 342 205 L 358 214" fill="none"
+                class="doodle-line" stroke-width="3.5" />
+              <circle cx="344" cy="200" r="9" fill="#ffe1cf" class="doodle-line" stroke-width="3.5" />
+            </g>
+
+            <!-- 4. Shoot Arm (Cute Doodle Love-Blaster / Toy Gun!) -->
+            <g id="girl-arm-shoot" style="display:none;">
+              <path d="M 246 226 L 288 224" fill="none" class="doodle-line" stroke-width="5.5" />
+              <circle cx="288" cy="224" r="7" fill="#ffe1cf" class="doodle-line" stroke-width="3.5" />
+              <!-- Toy Blaster -->
+              <path d="M 284 212 L 326 212 L 330 223 L 302 224 L 298 238 L 286 238 L 288 224 Z" fill="#7b61ff"
+                class="doodle-line" stroke-width="3.5" />
+              <rect x="326" y="213" width="8" height="9" rx="2" fill="#ffbe3b" class="doodle-line" stroke-width="2.5" />
+              <!-- Muzzle flash -->
+              <path id="muzzle-flash" d="M 338 217 L 354 210 L 348 218 L 358 222 L 346 224 L 350 232 L 338 223 Z"
+                fill="#ffbe3b" stroke="#ff5c8a" stroke-width="2" />
+            </g>
+
+            <!-- 5. Shy Face-Cover Arms (Both arms raised covering her blushing face!) -->
+            <g id="girl-arm-shy-cover" style="display:none;">
+              <!-- Left arm bent up over left cheek/eye -->
+              <path d="M 202 224 Q 178 202 214 176" fill="none" class="doodle-line" stroke-width="6.5" />
+              <ellipse cx="218" cy="175" rx="11" ry="13" fill="#ffe1cf" class="doodle-line" stroke-width="3.5"
+                transform="rotate(-12 218 175)" />
+              <!-- Right arm bent up over right cheek/eye -->
+              <path d="M 248 224 Q 272 202 240 176" fill="none" class="doodle-line" stroke-width="6.5" />
+              <ellipse cx="238" cy="175" rx="11" ry="13" fill="#ffe1cf" class="doodle-line" stroke-width="3.5"
+                transform="rotate(12 238 175)" />
+            </g>
+
+            <!-- 6. Hug Arms (Wrapping around him!) -->
+            <g id="girl-arm-hug" style="display:none;">
+              <path d="M 246 220 Q 292 208 320 234" fill="none" class="doodle-line" stroke-width="6" />
+              <circle cx="322" cy="236" r="8" fill="#ffe1cf" class="doodle-line" stroke-width="3.5" />
+            </g>
+          </g>
+        </g>
+
+        <!-- ================= MALE DOODLE CHARACTER ================= -->
+        <g id="boy-rig">
+          <g id="boy-body-bob">
+            <!-- Back Arm -->
+            <path id="boy-arm-back" d="M 594 222 Q 618 246 608 268" fill="none" class="doodle-line" stroke-width="5" />
+            <circle cx="608" cy="270" r="7" fill="#ffdec9" class="doodle-line" stroke-width="3.5" />
+
+            <!-- Legs -->
+            <path d="M 564 298 L 556 356" fill="none" class="doodle-line" stroke-width="5.5" />
+            <path d="M 542 358 Q 552 352 562 358 Q 560 366 540 365 Z" fill="#4ecdc4" class="doodle-line"
+              stroke-width="3.5" />
+
+            <path d="M 588 298 L 594 356" fill="none" class="doodle-line" stroke-width="5.5" />
+            <path d="M 582 358 Q 592 352 602 358 Q 600 366 580 365 Z" fill="#4ecdc4" class="doodle-line"
+              stroke-width="3.5" />
+
+            <!-- Pants & Hoodie Torso -->
+            <path d="M 552 276 L 600 276 L 598 308 L 580 308 L 576 292 L 572 308 L 554 308 Z" fill="#3d405b"
+              class="doodle-line" stroke-width="4" />
+            <path d="M 548 214 Q 576 208 602 214 L 604 278 Q 576 282 546 278 Z" fill="#80ced7" class="doodle-line"
+              stroke-width="4" />
+            <!-- Little Heart on Boy's Shirt (grows brighter!) -->
+            <path id="boy-shirt-heart"
+              d="M 575 240 C 575 234 566 234 566 240 C 566 246 575 252 575 252 C 575 252 584 246 584 240 C 584 234 575 234 575 240 Z"
+              fill="#ff5c8a" class="doodle-line" stroke-width="2.5" />
+
+            <!-- Head -->
+            <ellipse cx="575" cy="172" rx="39" ry="37" fill="#ffdec9" class="doodle-line" stroke-width="4" />
+
+            <!-- Messy Spiky Doodle Hair -->
+            <path
+              d="M 536 164 C 534 142 548 130 562 134 L 568 122 L 580 132 L 596 124 L 598 138 C 612 140 616 154 612 168 C 602 152 588 152 578 156 C 566 146 550 150 536 164 Z"
+              fill="#2f2a30" class="doodle-line" stroke-width="3.8" />
+
+            <!-- BLUSH LAYERS (Persistent + Strike Flare!) -->
+            <!-- Persistent Blush (scales opacity with love points) -->
+            <g id="boy-blush-persistent" opacity="0">
+              <ellipse cx="552" cy="184" rx="11" ry="6" fill="#ff5c8a" opacity="0.65" />
+              <ellipse cx="595" cy="184" rx="11" ry="6" fill="#ff5c8a" opacity="0.65" />
+              <path d="M 546 187 L 550 181 M 552 187 L 556 181 M 589 187 L 593 181 M 595 187 L 599 181" stroke="#e63963"
+                stroke-width="2.2" stroke-linecap="round" />
+            </g>
+
+            <!-- Instant Strike Blush Flare -->
+            <g id="boy-blush-flare">
+              <ellipse cx="552" cy="184" rx="14" ry="7.5" fill="#ff477e" opacity="0.82" />
+              <ellipse cx="595" cy="184" rx="14" ry="7.5" fill="#ff477e" opacity="0.82" />
+              <path d="M 543 188 L 548 180 M 549 188 L 554 180 M 555 188 L 560 180" stroke="#c9184a" stroke-width="2.3"
+                stroke-linecap="round" />
+              <path d="M 586 188 L 591 180 M 592 188 L 597 180 M 598 188 L 603 180" stroke="#c9184a" stroke-width="2.3"
+                stroke-linecap="round" />
+              <!-- Shy steam / squiggle lines near ears -->
+              <path d="M 526 154 Q 521 146 527 140 M 622 154 Q 627 146 621 140" fill="none" stroke="#ff5c8a"
+                stroke-width="2.8" stroke-linecap="round" />
+            </g>
+
+            <!-- Boy Eyes: Idle -->
+            <g id="boy-eyes-idle">
+              <circle cx="558" cy="172" r="3.6" fill="#2b2429" />
+              <circle cx="582" cy="172" r="3.6" fill="#2b2429" />
+              <path d="M 552 163 Q 558 160 564 163" fill="none" class="doodle-line" stroke-width="2.6" />
+              <path d="M 576 163 Q 582 160 588 163" fill="none" class="doodle-line" stroke-width="2.6" />
+            </g>
+
+            <!-- Boy Eyes: Hit Happy-Wince (> <) -->
+            <g id="boy-eyes-hit" style="display:none;">
+              <path d="M 552 167 L 563 172 L 552 177" fill="none" class="doodle-line" stroke-width="3.2" />
+              <path d="M 589 167 L 578 172 L 589 177" fill="none" class="doodle-line" stroke-width="3.2" />
+            </g>
+
+            <!-- Boy Eyes: Smitten Hearts (high love!) -->
+            <g id="boy-eyes-love" style="display:none;">
+              <path
+                d="M 558 169 C 558 164 551 164 551 169 C 551 174 558 178 558 178 C 558 178 565 174 565 169 C 565 164 558 164 558 169 Z"
+                fill="#ff3366" />
+              <path
+                d="M 583 169 C 583 164 576 164 576 169 C 576 174 583 178 583 178 C 583 178 590 174 590 169 C 590 164 583 164 583 169 Z"
+                fill="#ff3366" />
+            </g>
+
+            <!-- Boy Mouth States -->
+            <path id="boy-mouth-idle" d="M 562 187 Q 571 194 580 187" fill="none" class="doodle-line"
+              stroke-width="3" />
+            <path id="boy-mouth-hit" d="M 561 189 Q 566 184 571 189 Q 576 194 581 188" fill="none" class="doodle-line"
+              stroke-width="3" style="display:none;" />
+            <path id="boy-mouth-love" d="M 560 185 Q 571 198 582 185 Z" fill="#ff6b8b" class="doodle-line"
+              stroke-width="2.8" style="display:none;" />
+
+            <!-- Front Arm -->
+            <g id="boy-arm-idle">
+              <path d="M 554 222 Q 532 246 544 266" fill="none" class="doodle-line" stroke-width="5" />
+              <circle cx="544" cy="268" r="7.5" fill="#ffdec9" class="doodle-line" stroke-width="3.5" />
+            </g>
+            <!-- Shy cheek-hold arm on hit -->
+            <g id="boy-arm-shy" style="display:none;">
+              <path d="M 554 224 Q 530 212 544 192" fill="none" class="doodle-line" stroke-width="5" />
+              <circle cx="545" cy="190" r="7.5" fill="#ffdec9" class="doodle-line" stroke-width="3.5" />
+            </g>
+            <!-- Hug back arm -->
+            <g id="boy-arm-hug" style="display:none;">
+              <path d="M 554 222 Q 512 212 490 236" fill="none" class="doodle-line" stroke-width="5.5" />
+              <circle cx="488" cy="238" r="7.5" fill="#ffdec9" class="doodle-line" stroke-width="3.5" />
+            </g>
+          </g>
+        </g>
+
+        <!-- ================= COMBAT FX LAYER ================= -->
+        <!-- Slap Curved Arc -->
+        <path id="fx-slap-arc" class="fx-flash" d="M 415 168 Q 505 142 548 202" fill="none" stroke="#ff5c8a"
+          stroke-width="6" stroke-dasharray="14 8" stroke-linecap="round" />
+
+        <!-- Punch Speed Lines -->
+        <g id="fx-punch-lines" class="fx-flash">
+          <line x1="355" y1="205" x2="465" y2="205" stroke="#ffbe3b" stroke-width="5" stroke-linecap="round" />
+          <line x1="340" y1="222" x2="475" y2="222" stroke="#ff5c8a" stroke-width="5" stroke-linecap="round" />
+          <line x1="360" y1="238" x2="458" y2="238" stroke="#2b2429" stroke-width="4" stroke-linecap="round" />
+        </g>
+
+        <!-- Kick Shockwave -->
+        <g id="fx-kick-ring" class="fx-flash">
+          <ellipse cx="520" cy="215" rx="22" ry="42" fill="none" stroke="#ffbe3b" stroke-width="5"
+            transform="rotate(-18 520 215)" />
+          <path d="M 465 182 L 495 198 M 462 224 L 496 220 M 474 256 L 502 238" stroke="#ff5c8a" stroke-width="4.5"
+            stroke-linecap="round" />
+        </g>
+
+        <!-- Ground Slam Shockwave & Dust Clouds -->
+        <g id="fx-slam-shockwave">
+          <ellipse cx="620" cy="366" rx="115" ry="18" fill="none" stroke="#2b2429" stroke-width="4"
+            stroke-dasharray="14 8" />
+          <ellipse cx="620" cy="366" rx="86" ry="12" fill="none" stroke="#ffbe3b" stroke-width="4.5" />
+          <!-- Dust puffs -->
+          <path d="M 495 362 Q 480 344 502 338 Q 515 328 528 344 Q 542 350 532 364 Z" fill="#f3e6d3" stroke="#2b2429"
+            stroke-width="3" stroke-linejoin="round" />
+          <path d="M 738 362 Q 755 344 732 338 Q 718 328 706 344 Q 692 350 702 364 Z" fill="#f3e6d3" stroke="#2b2429"
+            stroke-width="3" stroke-linejoin="round" />
+          <!-- Impact ground cracks -->
+          <path d="M 555 370 L 534 384 M 615 372 L 622 390 M 675 370 L 696 384" stroke="#2b2429" stroke-width="3.5"
+            stroke-linecap="round" />
+        </g>
+
+        <!-- Active Projectiles Container (for Shoot!) -->
+        <g id="projectiles-layer"></g>
+
+        <!-- Comic Impact Starburst + Text -->
+        <g id="comic-word-group">
+          <path
+            d="M 485 134 L 499 156 L 525 146 L 516 171 L 542 182 L 514 192 L 522 217 L 496 204 L 480 225 L 474 198 L 448 202 L 463 180 L 442 162 L 469 158 L 468 134 Z"
+            fill="#ffbe3b" stroke="#2b2429" stroke-width="3.5" stroke-linejoin="round" />
+          <text id="comic-word-text" x="490" y="187" text-anchor="middle" font-family="'Fredoka', sans-serif"
+            font-weight="700" font-size="25" fill="#2b2429">POW!</text>
+        </g>
+
+        <!-- Girl Speech Bubble -->
+        <g id="girl-speech" class="speech-bubble">
+          <path
+            d="M 110 54 Q 110 34 136 34 L 272 34 Q 298 34 298 54 L 298 80 Q 298 100 272 100 L 238 100 L 228 118 L 220 100 L 136 100 Q 110 100 110 80 Z"
+            fill="#ffffff" stroke="#2b2429" stroke-width="3.2" stroke-linejoin="round" />
+          <text id="girl-speech-text" x="204" y="74" text-anchor="middle" font-family="'Fredoka', sans-serif"
+            font-weight="600" font-size="18" fill="#e62e6b">S-so shy!! 😳</text>
+        </g>
+
+        <!-- Boy Speech Bubble -->
+        <g id="boy-speech" class="speech-bubble">
+          <path
+            d="M 548 54 Q 548 34 574 34 L 664 34 Q 690 34 690 54 L 690 80 Q 690 100 664 100 L 608 100 L 594 118 L 592 100 L 574 100 Q 548 100 548 80 Z"
+            fill="#ffffff" stroke="#2b2429" stroke-width="3.2" stroke-linejoin="round" />
+          <text id="boy-speech-text" x="619" y="74" text-anchor="middle" font-family="'Fredoka', sans-serif"
+            font-weight="600" font-size="18" fill="#ff3366">+1 Love 💕</text>
+        </g>
+      </svg>
+    </main>
+  </div>
 
   <script>
     (() => {
-      const canvas = document.getElementById('fx');
-      const ctx = canvas.getContext('2d');
-      const intro = document.getElementById('intro');
-      const sparkBtn = document.getElementById('sparkBtn');
-      const wishWrap = document.getElementById('wishWrap');
-      const soundBtn = document.getElementById('soundBtn');
-      const soundOn = document.getElementById('soundOn');
-      const soundOff = document.getElementById('soundOff');
+      // DOM Elements
+      const tapPrompt = document.getElementById('tap-prompt');
+      const stageWrap = document.getElementById('stage-wrap');
+      const arenaSvg = document.getElementById('arena');
+      const fxCanvas = document.getElementById('fx-canvas');
+      const ctx = fxCanvas.getContext('2d');
 
-      let W = 0, H = 0, DPR = 1;
+      const lovePanel = document.getElementById('love-panel');
+      const loveCountEl = document.getElementById('love-count');
+      const heartBadge = document.getElementById('heart-badge');
+      const meterFill = document.getElementById('meter-fill');
+      const rankPill = document.getElementById('rank-pill');
+      const comboBadge = document.getElementById('combo-badge');
+      const soundBtn = document.getElementById('sound-btn');
+      const resetBtn = document.getElementById('reset-btn');
+
+      // Character Rigs & Parts
+      const girlRig = document.getElementById('girl-rig');
+      const girlArmBack = document.getElementById('girl-arm-back');
+      const girlHandBack = document.getElementById('girl-hand-back');
+      const girlEyesIdle = document.getElementById('girl-eyes-idle');
+      const girlEyesAttack = document.getElementById('girl-eyes-attack');
+      const girlEyesShy = document.getElementById('girl-eyes-shy');
+      const girlMouthIdle = document.getElementById('girl-mouth-idle');
+      const girlMouthAttack = document.getElementById('girl-mouth-attack');
+      const girlMouthShy = document.getElementById('girl-mouth-shy');
+      const girlBlushShy = document.getElementById('girl-blush-shy');
+      const girlArmIdle = document.getElementById('girl-arm-idle');
+      const girlArmPunch = document.getElementById('girl-arm-punch');
+      const girlArmSlap = document.getElementById('girl-arm-slap');
+      const girlArmShoot = document.getElementById('girl-arm-shoot');
+      const girlArmShyCover = document.getElementById('girl-arm-shy-cover');
+      const girlArmHug = document.getElementById('girl-arm-hug');
+      const girlLegNormal = document.getElementById('girl-leg-front-normal');
+      const girlLegKick = document.getElementById('girl-leg-front-kick');
+
+      const boyRig = document.getElementById('boy-rig');
+      const boyBlushPersistent = document.getElementById('boy-blush-persistent');
+      const boyBlushFlare = document.getElementById('boy-blush-flare');
+      const boyEyesIdle = document.getElementById('boy-eyes-idle');
+      const boyEyesHit = document.getElementById('boy-eyes-hit');
+      const boyEyesLove = document.getElementById('boy-eyes-love');
+      const boyMouthIdle = document.getElementById('boy-mouth-idle');
+      const boyMouthHit = document.getElementById('boy-mouth-hit');
+      const boyMouthLove = document.getElementById('boy-mouth-love');
+      const boyArmIdle = document.getElementById('boy-arm-idle');
+      const boyArmShy = document.getElementById('boy-arm-shy');
+      const boyArmHug = document.getElementById('boy-arm-hug');
+
+      const fxSlapArc = document.getElementById('fx-slap-arc');
+      const fxPunchLines = document.getElementById('fx-punch-lines');
+      const fxKickRing = document.getElementById('fx-kick-ring');
+      const fxSlamShockwave = document.getElementById('fx-slam-shockwave');
+      const projectilesLayer = document.getElementById('projectiles-layer');
+      const comicWordGroup = document.getElementById('comic-word-group');
+      const comicWordText = document.getElementById('comic-word-text');
+      const girlSpeech = document.getElementById('girl-speech');
+      const girlSpeechText = document.getElementById('girl-speech-text');
+      const boySpeech = document.getElementById('boy-speech');
+      const boySpeechText = document.getElementById('boy-speech-text');
+
+      // Game State
       let started = false;
+      let lovePoints = 0;
+      let hits = 0;
+      let combo = 0;
+      let lastTapTime = 0;
+      let lastMoveId = null;
       let soundEnabled = true;
-      let ac = null;
-      let autoTimer = null;
+      let nextMilestone = 100;
+      let hugCount = 0;
+      let isCutscene = false;
 
-      function resize() {
-        DPR = Math.min(window.devicePixelRatio || 1, 2);
-        W = window.innerWidth;
-        H = window.innerHeight;
-        canvas.width = Math.round(W * DPR);
-        canvas.height = Math.round(H * DPR);
+      let resetPoseTimer = null;
+      let resetRecoilTimer = null;
+      let speechTimer = null;
+      let comboTimer = null;
+      const cutsceneTimers = [];
+
+      function scheduleCutscene(fn, delay) {
+        const id = setTimeout(fn, delay);
+        cutsceneTimers.push(id);
+        return id;
       }
-      window.addEventListener('resize', resize);
-      resize();
 
-      /* ───────── Web Audio Firework Synth ───────── */
-      function getAC() {
-        if (!soundEnabled) return null;
-        try {
-          if (!ac) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (Ctx) ac = new Ctx();
-          }
-          if (ac && ac.state === 'suspended') ac.resume();
-          return ac;
-        } catch (_) {
-          return null;
+      function clearCutsceneTimers() {
+        while (cutsceneTimers.length) {
+          clearTimeout(cutsceneTimers.pop());
         }
       }
 
-      function playFireworkBoom(soft = false) {
-        const ctxA = getAC();
-        if (!ctxA) return;
-        try {
-          const now = ctxA.currentTime;
-
-          // Warm low boom
-          const osc = ctxA.createOscillator();
-          const gain = ctxA.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(125, now);
-          osc.frequency.exponentialRampToValueAtTime(34, now + 0.36);
-          gain.gain.setValueAtTime(soft ? 0.06 : 0.11, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
-          osc.connect(gain);
-          gain.connect(ctxA.destination);
-          osc.start(now);
-          osc.stop(now + 0.42);
-
-          // Filtered crackle tail
-          const len = Math.floor(ctxA.sampleRate * 0.42);
-          const buf = ctxA.createBuffer(1, len, ctxA.sampleRate);
-          const data = buf.getChannelData(0);
-          for (let i = 0; i < len; i++) {
-            const env = Math.pow(1 - i / len, 2.1);
-            data[i] = (Math.random() < 0.08 ? (Math.random() * 2 - 1) : (Math.random() * 0.25 - 0.125)) * env;
-          }
-          const src = ctxA.createBufferSource();
-          src.buffer = buf;
-          const filter = ctxA.createBiquadFilter();
-          filter.type = 'bandpass';
-          filter.frequency.value = 1800;
-          const nGain = ctxA.createGain();
-          nGain.gain.setValueAtTime(soft ? 0.05 : 0.09, now);
-          nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
-          src.connect(filter);
-          filter.connect(nGain);
-          nGain.connect(ctxA.destination);
-          src.start(now);
-        } catch (_) { }
+      // Audio Context (created lazily on first tap)
+      let audioCtx = null;
+      function ensureAudio() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => { });
+        }
+        return audioCtx;
       }
 
-      function playShimmerChime() {
-        const ctxA = getAC();
-        if (!ctxA) return;
-        try {
-          const now = ctxA.currentTime;
-          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-            const osc = ctxA.createOscillator();
-            const g = ctxA.createGain();
+      function playMoveSound(type) {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+
+        if (type === 'punch' || type === 'kick') {
+          // Punchy thud + cute chime
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(type === 'kick' ? 190 : 155, now);
+          osc.frequency.exponentialRampToValueAtTime(48, now + 0.14);
+          gain.gain.setValueAtTime(0.28, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.connect(gain).connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        } else if (type === 'slap') {
+          // Crisp comic slap snap
+          const bufferSize = ac.sampleRate * 0.08;
+          const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
+          }
+          const noise = ac.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ac.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1400;
+          const gain = ac.createGain();
+          gain.gain.setValueAtTime(0.32, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+          noise.connect(filter).connect(gain).connect(ac.destination);
+          noise.start(now);
+        } else if (type === 'shoot') {
+          // Cute retro pew
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(860, now);
+          osc.frequency.exponentialRampToValueAtTime(210, now + 0.13);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain).connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        }
+
+        // Cute love ding!
+        const chime = ac.createOscillator();
+        const cGain = ac.createGain();
+        chime.type = 'sine';
+        const baseFreq = 580 + Math.min(combo, 10) * 28;
+        chime.frequency.setValueAtTime(baseFreq, now + 0.04);
+        chime.frequency.exponentialRampToValueAtTime(baseFreq * 1.25, now + 0.16);
+        cGain.gain.setValueAtTime(0.001, now);
+        cGain.gain.linearRampToValueAtTime(0.11, now + 0.05);
+        cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        chime.connect(cGain).connect(ac.destination);
+        chime.start(now + 0.04);
+        chime.stop(now + 0.23);
+      }
+
+      function playMilestoneSound(phase) {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+
+        if (phase === 'shy') {
+          // Cute two-note shy sparkle
+          [523, 659].forEach((freq, idx) => {
+            const osc = ac.createOscillator();
+            const g = ac.createGain();
             osc.type = 'sine';
             osc.frequency.setValueAtTime(freq, now + idx * 0.09);
-            g.gain.setValueAtTime(0.0001, now + idx * 0.09);
-            g.gain.exponentialRampToValueAtTime(0.045, now + idx * 0.09 + 0.02);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.7);
-            osc.connect(g);
-            g.connect(ctxA.destination);
+            g.gain.setValueAtTime(0.12, now + idx * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.2);
+            osc.connect(g).connect(ac.destination);
             osc.start(now + idx * 0.09);
-            osc.stop(now + idx * 0.09 + 0.75);
+            osc.stop(now + idx * 0.09 + 0.21);
           });
-        } catch (_) { }
+        } else if (phase === 'hug') {
+          // Warm rising hug chord
+          [440, 554, 659, 880].forEach((freq, idx) => {
+            const osc = ac.createOscillator();
+            const g = ac.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.04);
+            g.gain.setValueAtTime(0.09, now + idx * 0.04);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+            osc.connect(g).connect(ac.destination);
+            osc.start(now + idx * 0.04);
+            osc.stop(now + 0.44);
+          });
+        } else if (phase === 'slam') {
+          // Heavy ground slam thud + comic noise burst
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.exponentialRampToValueAtTime(34, now + 0.28);
+          g.gain.setValueAtTime(0.45, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.connect(g).connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.33);
+
+          const bufferSize = ac.sampleRate * 0.14;
+          const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+          }
+          const noise = ac.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ac.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 620;
+          const ng = ac.createGain();
+          ng.gain.setValueAtTime(0.35, now);
+          ng.gain.exponentialRampToValueAtTime(0.005, now + 0.14);
+          noise.connect(filter).connect(ng).connect(ac.destination);
+          noise.start(now);
+        }
       }
 
-      soundBtn.addEventListener('pointerdown', (e) => {
-        e.stopPropagation();
-      });
-
-      soundBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        soundEnabled = !soundEnabled;
-        soundBtn.classList.toggle('muted', !soundEnabled);
-        soundOn.style.display = soundEnabled ? '' : 'none';
-        soundOff.style.display = soundEnabled ? 'none' : '';
-      });
-
-      /* ───────── Particle Pools ───────── */
-      const PALETTES = [
-        ['255,226,154', '255,244,210', '255,190,120'], // Champagne Gold
-        ['255,152,186', '255,208,224', '255,235,190'], // Rose Gold
-        ['165,225,255', '235,248,255', '255,216,156'], // Moonlight & Gold
-        ['255,120,148', '255,196,136', '255,245,230']  // Ruby & Warm Spark
+      // Moves definition
+      const MOVES = [
+        {
+          id: 'punch',
+          emoji: '👊',
+          label: 'Teasing Punch!',
+          words: ['POW!', 'BAM!', 'BONK!'],
+          points: 2,
+          heavy: false
+        },
+        {
+          id: 'kick',
+          emoji: '🦵',
+          label: 'Flying Kick!',
+          words: ['KICK!', 'WHACK!', 'KAPOW!'],
+          points: 3,
+          heavy: true
+        },
+        {
+          id: 'slap',
+          emoji: '👋',
+          label: 'Playful Slap!',
+          words: ['SLAP!', 'SMACK!', 'BAP!'],
+          points: 2,
+          heavy: false
+        },
+        {
+          id: 'shoot',
+          emoji: '🔫',
+          label: 'Love Blaster!',
+          words: ['PEW!', 'BANG!', 'ZAP!'],
+          points: 4,
+          heavy: true
+        }
       ];
 
-      const stars = Array.from({ length: 85 }, () => ({
-        x: Math.random(),
-        y: Math.random() * 0.85,
-        r: 0.6 + Math.random() * 1.4,
-        a: 0.14 + Math.random() * 0.45,
-        s: 0.8 + Math.random() * 1.6,
-        p: Math.random() * Math.PI * 2
-      }));
-
-      const rockets = [];
-      const sparks = [];
-      const rings = [];
-      const glitters = [];
-      const petals = [];
-      const butterflies = [];
-
-      const BUTTERFLY_THEMES = [
-        { a: '#ffe3a3', b: '#ff9ebb' },
-        { a: '#a9e4ff', b: '#f5b8ff' },
-        { a: '#ffc0cb', b: '#ffe7b3' },
-        { a: '#ffd394', b: '#ff85a8' }
+      const QUIPS = [
+        'More love! 💕',
+        'Blushing!! 😳',
+        'That tickles ❤️',
+        'Love +up! 💘',
+        'Harder? 😍',
+        'My heart!! 💓',
+        'So cute!! 🥰'
       ];
 
-      function spawnButterfly(x, y, initial = false) {
-        if (butterflies.length >= 8) return;
-        const theme = BUTTERFLY_THEMES[Math.floor(Math.random() * BUTTERFLY_THEMES.length)];
-        const dir = Math.random() < 0.5 ? 1 : -1;
-        butterflies.push({
-          x: x ?? (initial ? Math.random() * W : (dir > 0 ? -30 : W + 30)),
-          y: y ?? (H * (0.2 + Math.random() * 0.65)),
-          vx: dir * (0.55 + Math.random() * 0.75),
-          vy: -(0.25 + Math.random() * 0.45),
-          size: 10 + Math.random() * 8,
-          phase: Math.random() * Math.PI * 2,
-          flapSpd: 0.15 + Math.random() * 0.08,
-          driftSeed: Math.random() * 10,
-          theme,
-          alpha: initial ? 0.85 : 0
+      const RANKS = [
+        { min: 0, label: 'Teasing Mode' },
+        { min: 10, label: 'Getting Rosy' },
+        { min: 25, label: 'Big Blush!' },
+        { min: 50, label: 'Falling Hard' },
+        { min: 85, label: 'Head Over Heels' },
+        { min: 130, label: '100% Smitten ❤️' }
+      ];
+
+      function pickMove() {
+        // Pick randomly, avoiding immediate duplicate so all 4 moves shine
+        const pool = MOVES.filter(m => m.id !== lastMoveId);
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        lastMoveId = chosen.id;
+        return chosen;
+      }
+
+      // Canvas Particle System (tap ripples, bursting hearts, sparkles, floating +Love)
+      const particles = [];
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        fxCanvas.width = Math.floor(window.innerWidth * dpr);
+        fxCanvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function svgPointToScreen(svgX, svgY) {
+        const rect = arenaSvg.getBoundingClientRect();
+        return {
+          x: rect.left + (svgX / 800) * rect.width,
+          y: rect.top + (svgY / 430) * rect.height
+        };
+      }
+
+      function spawnTapRipple(x, y) {
+        particles.push({
+          kind: 'ripple',
+          x,
+          y,
+          r: 6,
+          maxR: 46,
+          alpha: 0.75,
+          color: '#ff5c8a'
         });
       }
 
-      // Start with 2 quiet butterflies in the night sky
-      spawnButterfly(W * 0.25, H * 0.34, true);
-      spawnButterfly(W * 0.76, H * 0.38, true);
+      function spawnImpactParticles(svgX, svgY, ptsAwarded, opts = {}) {
+        const pt = svgPointToScreen(svgX, svgY);
 
-      function spawnPetal() {
-        if (petals.length >= 24) return;
-        petals.push({
-          x: Math.random() * W,
-          y: -20,
-          vx: -0.35 + Math.random() * 0.7,
-          vy: 0.65 + Math.random() * 0.85,
-          rot: Math.random() * Math.PI * 2,
-          vr: (Math.random() - 0.5) * 0.03,
-          tilt: Math.random() * Math.PI * 2,
-          size: 5.5 + Math.random() * 5,
-          color: Math.random() < 0.6 ? '225,44,86' : '255,142,175',
-          alpha: 0.45 + Math.random() * 0.35
-        });
-      }
-
-      function spawnGlitter() {
-        if (glitters.length >= 55) return;
-        glitters.push({
-          x: Math.random() * W,
-          y: -10,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: 0.5 + Math.random() * 0.9,
-          r: 1.2 + Math.random() * 2.2,
-          phase: Math.random() * Math.PI * 2,
-          color: Math.random() < 0.65 ? '255,226,158' : '255,192,212'
-        });
-      }
-
-      function explodeFirework(cx, cy, softSound = true) {
-        const pal = PALETTES[Math.floor(Math.random() * PALETTES.length)];
-        const count = sparks.length > 360 ? 34 : 58;
-        rings.push({ x: cx, y: cy, r: 4, maxR: 75 + Math.random() * 45, alpha: 0.45, color: pal[0] });
-
-        for (let i = 0; i < count; i++) {
-          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
-          const spd = 1.6 + Math.random() * 4.8;
-          sparks.push({
-            x: cx,
-            y: cy,
-            px: cx,
-            py: cy,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd,
-            r: 1.3 + Math.random() * 1.9,
-            life: 1,
-            decay: 0.011 + Math.random() * 0.012,
-            twinkle: Math.random() < 0.45,
-            color: pal[Math.floor(Math.random() * pal.length)]
+        // Hearts floating up
+        const heartCount = opts.hearts ?? (5 + Math.min(combo, 6));
+        for (let i = 0; i < heartCount; i++) {
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+          const speed = 1.8 + Math.random() * 3.4;
+          particles.push({
+            kind: 'heart',
+            x: pt.x + (Math.random() - 0.5) * 26,
+            y: pt.y + (Math.random() - 0.5) * 22,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.8,
+            size: 10 + Math.random() * 11,
+            rot: (Math.random() - 0.5) * 0.5,
+            vRot: (Math.random() - 0.5) * 0.06,
+            alpha: 1,
+            life: 0,
+            maxLife: 48 + Math.random() * 24,
+            color: Math.random() > 0.3 ? '#ff477e' : '#ff85a1'
           });
         }
-        playFireworkBoom(softSound);
+
+        // Comic impact stars
+        const sparkCount = opts.sparks ?? 6;
+        for (let i = 0; i < sparkCount; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.6 + Math.random() * 4.2;
+          particles.push({
+            kind: 'spark',
+            x: pt.x,
+            y: pt.y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 4 + Math.random() * 4,
+            alpha: 1,
+            life: 0,
+            maxLife: 22 + Math.random() * 10,
+            color: i % 2 === 0 ? '#ffbe3b' : '#7b61ff'
+          });
+        }
+
+        // Floating "+Love" or custom label
+        if (ptsAwarded !== null && ptsAwarded !== undefined) {
+          const label = typeof ptsAwarded === 'number' ? `+${ptsAwarded} Love ♥` : ptsAwarded;
+          particles.push({
+            kind: 'text',
+            x: pt.x + (Math.random() - 0.5) * 24,
+            y: pt.y - 26,
+            vx: (Math.random() - 0.5) * 0.8,
+            vy: -1.9,
+            text: label,
+            alpha: 1,
+            life: 0,
+            maxLife: 48,
+            color: '#e62e6b'
+          });
+        }
       }
 
-      function launchRocket(tx, ty, softSound = true) {
-        const startX = W * (0.25 + Math.random() * 0.5);
-        const startY = H + 12;
-        const targetX = tx ?? W * (0.14 + Math.random() * 0.72);
-        const targetY = ty ?? H * (0.12 + Math.random() * 0.36);
-        const frames = 26 + Math.floor(Math.random() * 12);
-        rockets.push({
-          x: startX,
-          y: startY,
-          vx: (targetX - startX) / frames,
-          vy: (targetY - startY) / frames,
-          frames,
-          age: 0,
-          softSound,
-          color: PALETTES[Math.floor(Math.random() * PALETTES.length)][0]
-        });
-      }
-
-      /* ───────── Drawing Helpers ───────── */
-      function drawButterfly(b, t) {
-        b.phase += b.flapSpd;
-        const flap = 0.28 + 0.72 * Math.abs(Math.cos(b.phase));
-        const angle = Math.atan2(b.vy, b.vx) + Math.PI / 2;
-
+      function drawHeart(x, y, size, rot, color, alpha) {
         ctx.save();
-        ctx.translate(b.x, b.y);
-        ctx.rotate(angle * 0.45);
-        ctx.globalAlpha = b.alpha;
-        ctx.shadowColor = b.theme.a;
-        ctx.shadowBlur = 12;
-
-        const s = b.size;
-        // Upper wings
-        ctx.fillStyle = b.theme.a;
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.strokeStyle = '#2b2429';
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.ellipse(-s * 0.48 * flap, -s * 0.18, s * 0.52 * flap, s * 0.38, -0.35, 0, Math.PI * 2);
-        ctx.ellipse(s * 0.48 * flap, -s * 0.18, s * 0.52 * flap, s * 0.38, 0.35, 0, Math.PI * 2);
+        const s = size * 0.5;
+        ctx.moveTo(0, s * 0.45);
+        ctx.bezierCurveTo(0, -s * 0.4, -s * 1.1, -s * 0.4, -s * 1.1, s * 0.3);
+        ctx.bezierCurveTo(-s * 1.1, s * 0.9, 0, s * 1.25, 0, s * 1.55);
+        ctx.bezierCurveTo(0, s * 1.25, s * 1.1, s * 0.9, s * 1.1, s * 0.3);
+        ctx.bezierCurveTo(s * 1.1, -s * 0.4, 0, -s * 0.4, 0, s * 0.45);
         ctx.fill();
-
-        // Lower wings
-        ctx.fillStyle = b.theme.b;
-        ctx.beginPath();
-        ctx.ellipse(-s * 0.34 * flap, s * 0.28, s * 0.34 * flap, s * 0.28, 0.3, 0, Math.PI * 2);
-        ctx.ellipse(s * 0.34 * flap, s * 0.28, s * 0.34 * flap, s * 0.28, -0.3, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Body
-        ctx.fillStyle = '#fff5e4';
-        ctx.beginPath();
-        ctx.ellipse(0, 0, s * 0.09, s * 0.42, 0, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.stroke();
         ctx.restore();
       }
 
-      /* ───────── Main Render Loop ───────── */
-      function frame(now) {
-        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        ctx.clearRect(0, 0, W, H);
-        const t = now * 0.001;
+      function tickParticles() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-        // Stars
-        for (const s of stars) {
-          const a = s.a * (0.45 + 0.55 * Math.sin(t * s.s + s.p));
-          ctx.fillStyle = `rgba(255, 240, 224, ${a.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        if (started) {
-          if (Math.random() < 0.18) spawnGlitter();
-          if (Math.random() < 0.07) spawnPetal();
-        } else if (Math.random() < 0.04) {
-          spawnGlitter();
-        }
-
-        // Glitter
-        for (let i = glitters.length - 1; i >= 0; i--) {
-          const g = glitters[i];
-          g.x += g.vx + Math.sin(t * 2 + g.phase) * 0.2;
-          g.y += g.vy;
-          if (g.y > H + 12) {
-            glitters.splice(i, 1);
-            continue;
-          }
-          const a = 0.28 + 0.65 * Math.abs(Math.sin(t * 4.2 + g.phase));
-          ctx.fillStyle = `rgba(${g.color}, ${a.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Rose Petals
-        for (let i = petals.length - 1; i >= 0; i--) {
-          const p = petals[i];
-          p.x += p.vx + Math.sin(t * 1.4 + p.tilt) * 0.35;
-          p.y += p.vy;
-          p.rot += p.vr;
-          p.tilt += 0.03;
-          if (p.y > H + 20) {
-            petals.splice(i, 1);
-            continue;
-          }
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.cos(p.tilt)));
-          ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
-          ctx.beginPath();
-          ctx.moveTo(0, -p.size);
-          ctx.bezierCurveTo(p.size, -p.size * 0.6, p.size, p.size * 0.7, 0, p.size);
-          ctx.bezierCurveTo(-p.size, p.size * 0.7, -p.size, -p.size * 0.6, 0, -p.size);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        // Shockwave Rings
-        for (let i = rings.length - 1; i >= 0; i--) {
-          const r = rings[i];
-          r.r += (r.maxR - r.r) * 0.1;
-          r.alpha *= 0.91;
-          if (r.alpha < 0.02) {
-            rings.splice(i, 1);
-            continue;
-          }
-          ctx.strokeStyle = `rgba(${r.color}, ${r.alpha.toFixed(3)})`;
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-
-        // Rising Rockets
-        for (let i = rockets.length - 1; i >= 0; i--) {
-          const rk = rockets[i];
-          const px = rk.x;
-          const py = rk.y;
-          rk.x += rk.vx;
-          rk.y += rk.vy;
-          rk.age += 1;
-
-          ctx.strokeStyle = `rgba(${rk.color}, 0.8)`;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(px, py);
-          ctx.lineTo(rk.x, rk.y);
-          ctx.stroke();
-
-          if (rk.age >= rk.frames) {
-            explodeFirework(rk.x, rk.y, rk.softSound);
-            rockets.splice(i, 1);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          if (p.kind === 'ripple') {
+            p.r += (p.maxR - p.r) * 0.18;
+            p.alpha -= 0.045;
+            if (p.alpha <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          } else if (p.kind === 'heart') {
+            p.life++;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.03;
+            p.rot += p.vRot;
+            p.alpha = 1 - Math.pow(p.life / p.maxLife, 1.8);
+            if (p.life >= p.maxLife) {
+              particles.splice(i, 1);
+              continue;
+            }
+            drawHeart(p.x, p.y, p.size, p.rot, p.color, p.alpha);
+          } else if (p.kind === 'spark') {
+            p.life++;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.93;
+            p.vy *= 0.93;
+            p.alpha = 1 - p.life / p.maxLife;
+            if (p.life >= p.maxLife) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.strokeStyle = '#2b2429';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          } else if (p.kind === 'text') {
+            p.life++;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.alpha = 1 - Math.pow(p.life / p.maxLife, 2);
+            if (p.life >= p.maxLife) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.font = "700 22px 'Fredoka', 'Comic Sans MS', sans-serif";
+            ctx.textAlign = 'center';
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#ffffff';
+            ctx.strokeText(p.text, p.x, p.y);
+            ctx.fillStyle = p.color;
+            ctx.fillText(p.text, p.x, p.y);
+            ctx.restore();
           }
         }
 
-        // Firework Sparks
-        for (let i = sparks.length - 1; i >= 0; i--) {
-          const sp = sparks[i];
-          sp.px = sp.x;
-          sp.py = sp.y;
-          sp.vx *= 0.968;
-          sp.vy = sp.vy * 0.968 + 0.042;
-          sp.x += sp.vx;
-          sp.y += sp.vy;
-          sp.life -= sp.decay;
-
-          if (sp.life <= 0) {
-            sparks.splice(i, 1);
-            continue;
-          }
-
-          const flicker = sp.twinkle ? (0.45 + 0.55 * Math.sin(t * 28 + i)) : 1;
-          const a = Math.max(0, sp.life * flicker);
-
-          ctx.strokeStyle = `rgba(${sp.color}, ${(a * 0.72).toFixed(3)})`;
-          ctx.lineWidth = sp.r * 0.9;
-          ctx.beginPath();
-          ctx.moveTo(sp.px, sp.py);
-          ctx.lineTo(sp.x, sp.y);
-          ctx.stroke();
-
-          ctx.fillStyle = `rgba(${sp.color}, ${a.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(sp.x, sp.y, sp.r * 0.75, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Butterflies
-        for (let i = butterflies.length - 1; i >= 0; i--) {
-          const b = butterflies[i];
-          b.alpha = Math.min(0.92, b.alpha + 0.015);
-          b.x += b.vx;
-          b.y += b.vy + Math.sin(t * 1.9 + b.driftSeed) * 0.45;
-          drawButterfly(b, t);
-
-          if (b.x < -60 || b.x > W + 60 || b.y < -60) {
-            butterflies.splice(i, 1);
-            if (started) spawnButterfly();
-          }
-        }
-
-        requestAnimationFrame(frame);
+        requestAnimationFrame(tickParticles);
       }
-      requestAnimationFrame(frame);
+      requestAnimationFrame(tickParticles);
 
-      /* ───────── Celebration Trigger ───────── */
-      function startCelebration(tapX, tapY) {
-        if (started) return;
-        started = true;
+      // Character visual state helpers
+      function setGirlPose(moveId) {
+        girlRig.classList.remove(
+          'pose-punch', 'pose-slap', 'pose-kick', 'pose-shoot',
+          'pose-shy', 'pose-hug', 'pose-slam-lift', 'pose-slam-finish'
+        );
 
-        intro.classList.add('hidden');
-        wishWrap.classList.add('show');
+        girlArmIdle.style.display = 'none';
+        girlArmPunch.style.display = 'none';
+        girlArmSlap.style.display = 'none';
+        girlArmShoot.style.display = 'none';
+        girlArmShyCover.style.display = 'none';
+        girlArmHug.style.display = 'none';
+        girlArmBack.style.display = 'inline';
+        girlHandBack.style.display = 'inline';
+        girlLegNormal.style.display = 'inline';
+        girlLegKick.style.display = 'none';
 
-        playShimmerChime();
+        girlEyesIdle.style.display = 'none';
+        girlEyesAttack.style.display = 'none';
+        girlEyesShy.style.display = 'none';
+        girlMouthIdle.style.display = 'none';
+        girlMouthAttack.style.display = 'none';
+        girlMouthShy.style.display = 'none';
 
-        // Choreographed opening fireworks + butterflies
-        explodeFirework(tapX ?? W * 0.5, tapY ?? H * 0.28, false);
-        setTimeout(() => launchRocket(W * 0.22, H * 0.22, true), 180);
-        setTimeout(() => launchRocket(W * 0.78, H * 0.24, true), 380);
-        setTimeout(() => launchRocket(W * 0.5, H * 0.16, true), 650);
-
-        for (let i = 0; i < 4; i++) {
-          setTimeout(() => spawnButterfly(W * (0.2 + Math.random() * 0.6), H * (0.35 + Math.random() * 0.35)), i * 240);
-        }
-        for (let i = 0; i < 12; i++) spawnPetal();
-        for (let i = 0; i < 24; i++) spawnGlitter();
-
-        autoTimer = setInterval(() => {
-          if (document.hidden) return;
-          launchRocket(undefined, undefined, true);
-          if (butterflies.length < 5) spawnButterfly();
-        }, 2100);
-      }
-
-      // Keyboard activation on the center orb
-      sparkBtn.addEventListener('click', (e) => {
-        if (started) return;
-        e.stopPropagation();
-        startCelebration(W * 0.5, H * 0.28);
-      });
-
-      // Tap anywhere on the screen to start, or launch crackers afterward
-      document.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('#soundBtn')) return;
-        if (!started) {
-          startCelebration(e.clientX, e.clientY);
+        if (!moveId) {
+          girlEyesIdle.style.display = 'inline';
+          girlMouthIdle.style.display = 'inline';
+          girlArmIdle.style.display = 'inline';
+          girlBlushShy.classList.remove('active');
           return;
         }
-        explodeFirework(e.clientX, e.clientY, false);
-        if (Math.random() < 0.45) spawnButterfly(e.clientX, e.clientY);
+
+        // Force reflow so rapid poses snap cleanly
+        void girlRig.offsetWidth;
+        girlRig.classList.add(`pose-${moveId}`);
+
+        if (moveId === 'shy') {
+          girlEyesShy.style.display = 'inline';
+          girlMouthShy.style.display = 'inline';
+          girlBlushShy.classList.add('active');
+          girlArmBack.style.display = 'none';
+          girlHandBack.style.display = 'none';
+          girlArmShyCover.style.display = 'inline';
+          return;
+        }
+
+        if (moveId === 'hug' || moveId === 'slam-lift') {
+          girlEyesShy.style.display = 'inline';
+          girlMouthAttack.style.display = 'inline';
+          girlBlushShy.classList.add('active');
+          girlArmHug.style.display = 'inline';
+          return;
+        }
+
+        if (moveId === 'slam-finish') {
+          girlEyesShy.style.display = 'inline';
+          girlMouthShy.style.display = 'inline';
+          girlBlushShy.classList.add('active');
+          girlArmIdle.style.display = 'inline';
+          return;
+        }
+
+        girlEyesAttack.style.display = 'inline';
+        girlMouthAttack.style.display = 'inline';
+
+        if (moveId === 'punch') {
+          girlArmPunch.style.display = 'inline';
+        } else if (moveId === 'slap') {
+          girlArmSlap.style.display = 'inline';
+        } else if (moveId === 'kick') {
+          girlArmIdle.style.display = 'inline';
+          girlLegNormal.style.display = 'none';
+          girlLegKick.style.display = 'inline';
+        } else if (moveId === 'shoot') {
+          girlArmShoot.style.display = 'inline';
+        }
+      }
+
+      function updateBoyRestingExpression() {
+        const smitten = lovePoints >= 40;
+        boyEyesIdle.style.display = smitten ? 'none' : 'inline';
+        boyEyesHit.style.display = 'none';
+        boyEyesLove.style.display = smitten ? 'inline' : 'none';
+
+        boyMouthIdle.style.display = smitten ? 'none' : 'inline';
+        boyMouthHit.style.display = 'none';
+        boyMouthLove.style.display = smitten ? 'inline' : 'none';
+      }
+
+      function setBoyHitState(moveId) {
+        boyRig.classList.remove(
+          'recoil-punch', 'recoil-slap', 'recoil-kick', 'recoil-shoot',
+          'pose-boy-hug', 'pose-boy-lift', 'pose-boy-slam'
+        );
+        void boyRig.offsetWidth;
+        boyRig.classList.add(`recoil-${moveId}`);
+
+        // Blush flare + shy reaction
+        boyBlushFlare.classList.add('active');
+        boyArmIdle.style.display = 'none';
+        boyArmHug.style.display = 'none';
+        boyArmShy.style.display = 'inline';
+
+        boyEyesIdle.style.display = 'none';
+        boyEyesLove.style.display = 'none';
+        boyEyesHit.style.display = 'inline';
+
+        boyMouthIdle.style.display = 'none';
+        boyMouthLove.style.display = 'none';
+        boyMouthHit.style.display = 'inline';
+      }
+
+      function clearBoyHitState() {
+        boyRig.classList.remove(
+          'recoil-punch', 'recoil-slap', 'recoil-kick', 'recoil-shoot',
+          'pose-boy-hug', 'pose-boy-lift', 'pose-boy-slam'
+        );
+        boyBlushFlare.classList.remove('active');
+        boyArmIdle.style.display = 'inline';
+        boyArmShy.style.display = 'none';
+        boyArmHug.style.display = 'none';
+        updateBoyRestingExpression();
+      }
+
+      function triggerFlash(el) {
+        el.classList.remove('active');
+        void el.offsetWidth;
+        el.classList.add('active');
+      }
+
+      function showComicWord(word) {
+        comicWordText.textContent = word;
+        comicWordGroup.classList.remove('pop');
+        void comicWordGroup.offsetWidth;
+        comicWordGroup.classList.add('pop');
+      }
+
+      function showGirlSpeech(text) {
+        girlSpeechText.textContent = text;
+        girlSpeech.classList.add('show');
+      }
+
+      function hideGirlSpeech() {
+        girlSpeech.classList.remove('show');
+      }
+
+      function updateHUD(pointsAdded, move) {
+        loveCountEl.textContent = lovePoints;
+
+        // Persistent blush deepens with love points (0 -> 1.0 over 35 points)
+        const persistentBlush = Math.min(1, lovePoints / 35);
+        boyBlushPersistent.setAttribute('opacity', persistentBlush.toFixed(2));
+
+        // Meter fills every 100 points toward the next Shy Hug & Slam milestone
+        const milestoneProgress = lovePoints >= nextMilestone
+          ? 100
+          : (lovePoints % 100);
+        meterFill.style.width = `${milestoneProgress}%`;
+
+        // Rank badge + Next Hug indicator
+        let currentRank = RANKS[0].label;
+        for (const r of RANKS) {
+          if (lovePoints >= r.min) currentRank = r.label;
+        }
+        const remaining = Math.max(0, nextMilestone - lovePoints);
+        rankPill.textContent = remaining > 0
+          ? `${currentRank} • Hug at ${nextMilestone}`
+          : `${currentRank} • HUG!!`;
+
+        // Bump animations
+        lovePanel.classList.remove('bump');
+        void lovePanel.offsetWidth;
+        lovePanel.classList.add('bump');
+        setTimeout(() => lovePanel.classList.remove('bump'), 150);
+
+        heartBadge.classList.remove('pulse');
+        void heartBadge.offsetWidth;
+        heartBadge.classList.add('pulse');
+
+        // Combo pill
+        if (combo >= 2) {
+          comboBadge.textContent = `x${combo} COMBO!`;
+          comboBadge.classList.add('visible');
+        } else {
+          comboBadge.classList.remove('visible');
+        }
+
+        // Speech bubble on boy
+        const quip = QUIPS[hits % QUIPS.length];
+        boySpeechText.textContent = hits % 2 === 1 ? quip : `+${pointsAdded} Love 💕`;
+        boySpeech.classList.add('show');
+        clearTimeout(speechTimer);
+        speechTimer = setTimeout(() => {
+          if (!isCutscene) boySpeech.classList.remove('show');
+        }, 900);
+      }
+
+      function triggerHugSlamCutscene(milestoneReached) {
+        isCutscene = true;
+        hugCount += 1;
+        clearTimeout(resetPoseTimer);
+        clearTimeout(resetRecoilTimer);
+        clearTimeout(speechTimer);
+        clearCutsceneTimers();
+
+        // Beat 1 (0ms): She blushes & covers her face with her arms because she feels shy!
+        clearBoyHitState();
+        boyBlushFlare.classList.add('active');
+        setGirlPose('shy');
+        playMilestoneSound('shy');
+        showGirlSpeech(`${milestoneReached} Love?! S-so shy!! 😳`);
+        boySpeech.classList.remove('show');
+        spawnImpactParticles(225, 165, 'So Shy! 😳', { hearts: 7, sparks: 4 });
+
+        // Beat 2 (1100ms): She rushes in and hugs him tight!
+        scheduleCutscene(() => {
+          setGirlPose('hug');
+          boyRig.classList.add('pose-boy-hug');
+          boyArmIdle.style.display = 'none';
+          boyArmHug.style.display = 'inline';
+          boyEyesIdle.style.display = 'none';
+          boyEyesHit.style.display = 'none';
+          boyEyesLove.style.display = 'inline';
+          boyMouthIdle.style.display = 'none';
+          boyMouthHit.style.display = 'none';
+          boyMouthLove.style.display = 'inline';
+          boyBlushFlare.classList.add('active');
+
+          playMilestoneSound('hug');
+          showGirlSpeech('*HUG!!* ❤️');
+          boySpeechText.textContent = 'A hug?! 🥰';
+          boySpeech.classList.add('show');
+          spawnImpactParticles(530, 200, 'HUG! 💕', { hearts: 12, sparks: 6 });
+        }, 1100);
+
+        // Beat 3a (2050ms): Embarrassed suplex/slam wind-up lift!
+        scheduleCutscene(() => {
+          setGirlPose('slam-lift');
+          boyRig.classList.remove('pose-boy-hug');
+          boyRig.classList.add('pose-boy-lift');
+          boyArmHug.style.display = 'none';
+          boyArmIdle.style.display = 'inline';
+          boyEyesLove.style.display = 'none';
+          boyEyesHit.style.display = 'inline';
+          boyMouthLove.style.display = 'none';
+          boyMouthHit.style.display = 'inline';
+          showGirlSpeech('TOO EMBARRASSING!! 😤');
+          boySpeechText.textContent = 'WAIT—?! 😵‍💫';
+        }, 2050);
+
+        // Beat 3b (2280ms): SLAM TO THE GROUND!!
+        scheduleCutscene(() => {
+          setGirlPose('slam-finish');
+          boyRig.classList.remove('pose-boy-lift');
+          boyRig.classList.add('pose-boy-slam');
+          boyEyesHit.style.display = 'none';
+          boyEyesLove.style.display = 'inline';
+          boyMouthHit.style.display = 'none';
+          boyMouthLove.style.display = 'inline';
+          boyBlushFlare.classList.add('active');
+
+          stageWrap.classList.remove('shake-light', 'shake-heavy', 'shake-slam');
+          void stageWrap.offsetWidth;
+          stageWrap.classList.add('shake-slam');
+
+          triggerFlash(fxSlamShockwave);
+          showComicWord('SLAM!!');
+          playMilestoneSound('slam');
+          spawnImpactParticles(610, 345, 'SLAM!! 💥', { hearts: 10, sparks: 14 });
+
+          showGirlSpeech("Hmph!! Don't stare! 😳");
+          boySpeechText.textContent = 'Worth it... 💘';
+        }, 2280);
+
+        // Beat 4 (3550ms): Recover and continue game toward next 100 points!
+        scheduleCutscene(() => {
+          isCutscene = false;
+          hideGirlSpeech();
+          boySpeech.classList.remove('show');
+          setGirlPose(null);
+          clearBoyHitState();
+          meterFill.style.width = `${lovePoints % 100}%`;
+        }, 3550);
+      }
+
+      function applyImpact(move) {
+        hits += 1;
+        const comboBonus = combo >= 5 ? 2 : combo >= 3 ? 1 : 0;
+        const pointsAdded = move.points + comboBonus;
+        lovePoints += pointsAdded;
+
+        // Screen shake
+        stageWrap.classList.remove('shake-light', 'shake-heavy', 'shake-slam');
+        void stageWrap.offsetWidth;
+        stageWrap.classList.add(move.heavy ? 'shake-heavy' : 'shake-light');
+
+        // Boy hit + blush!
+        setBoyHitState(move.id);
+        clearTimeout(resetRecoilTimer);
+        resetRecoilTimer = setTimeout(() => {
+          if (!isCutscene) clearBoyHitState();
+        }, 340);
+
+        // Comic word + particles
+        const word = move.words[Math.floor(Math.random() * move.words.length)];
+        showComicWord(word);
+        spawnImpactParticles(565, 195, pointsAdded);
+
+        if (move.id === 'punch') triggerFlash(fxPunchLines);
+        if (move.id === 'slap') triggerFlash(fxSlapArc);
+        if (move.id === 'kick') triggerFlash(fxKickRing);
+
+        updateHUD(pointsAdded, move);
+
+        // Trigger Shy Blush -> Hug -> Ground Slam after each 100 love points!
+        if (!isCutscene && lovePoints >= nextMilestone) {
+          const milestoneReached = nextMilestone;
+          nextMilestone = Math.floor(lovePoints / 100) * 100 + 100;
+          triggerHugSlamCutscene(milestoneReached);
+        }
+      }
+
+      function fireProjectile(move) {
+        // Create SVG heart-bullet flying from blaster muzzle (355, 218) to boy (545, 200)
+        const ns = 'http://www.w3.org/2000/svg';
+        const g = document.createElementNS(ns, 'g');
+        const bullet = document.createElementNS(ns, 'path');
+        bullet.setAttribute('d', 'M 0 -5 C -5 -11 -13 -5 -8 2 L 0 10 L 8 2 C 13 -5 5 -11 0 -5 Z');
+        bullet.setAttribute('fill', '#ff3366');
+        bullet.setAttribute('stroke', '#2b2429');
+        bullet.setAttribute('stroke-width', '2.5');
+        bullet.setAttribute('transform', 'rotate(-90) scale(1.2)');
+
+        const trail = document.createElementNS(ns, 'line');
+        trail.setAttribute('x1', '-26');
+        trail.setAttribute('y1', '0');
+        trail.setAttribute('x2', '-6');
+        trail.setAttribute('y2', '0');
+        trail.setAttribute('stroke', '#ffbe3b');
+        trail.setAttribute('stroke-width', '4');
+        trail.setAttribute('stroke-linecap', 'round');
+
+        g.appendChild(trail);
+        g.appendChild(bullet);
+        projectilesLayer.appendChild(g);
+
+        const startX = 365;
+        const startY = 216;
+        const endX = 538;
+        const endY = 195;
+        const duration = 115;
+        const startTime = performance.now();
+
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const x = startX + (endX - startX) * t;
+          const y = startY + (endY - startY) * t;
+          g.setAttribute('transform', `translate(${x}, ${y})`);
+
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            g.remove();
+            if (!isCutscene) applyImpact(move);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function performStrike(clientX, clientY) {
+        if (isCutscene) return;
+
+        // First tap dismisses "Tap on screen" text!
+        if (!started) {
+          started = true;
+          tapPrompt.classList.add('hidden');
+        }
+
+        // Track combo
+        const now = performance.now();
+        if (now - lastTapTime < 1350) {
+          combo += 1;
+        } else {
+          combo = 1;
+        }
+        lastTapTime = now;
+        clearTimeout(comboTimer);
+        comboTimer = setTimeout(() => {
+          combo = 0;
+          comboBadge.classList.remove('visible');
+        }, 1450);
+
+        spawnTapRipple(clientX, clientY);
+
+        const move = pickMove();
+        playMoveSound(move.id);
+
+        setGirlPose(move.id);
+        clearTimeout(resetPoseTimer);
+        resetPoseTimer = setTimeout(() => {
+          if (!isCutscene) setGirlPose(null);
+        }, 260);
+
+        if (move.id === 'shoot') {
+          fireProjectile(move);
+        } else {
+          applyImpact(move);
+        }
+      }
+
+      // Tap / Click anywhere on screen
+      document.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.no-hit')) return;
+        performStrike(e.clientX, e.clientY);
+      });
+
+      // Keyboard accessibility (Space / Enter also triggers strike)
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'Enter') {
+          if (document.activeElement && document.activeElement.closest('.no-hit')) return;
+          e.preventDefault();
+          const rect = arenaSvg.getBoundingClientRect();
+          performStrike(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
+        }
+      });
+
+      // Sound Toggle
+      soundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        soundEnabled = !soundEnabled;
+        soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+      });
+
+      // Reset Game
+      resetBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        clearCutsceneTimers();
+        clearTimeout(resetPoseTimer);
+        clearTimeout(resetRecoilTimer);
+        clearTimeout(speechTimer);
+        clearTimeout(comboTimer);
+
+        started = false;
+        isCutscene = false;
+        lovePoints = 0;
+        hits = 0;
+        combo = 0;
+        lastMoveId = null;
+        nextMilestone = 100;
+        hugCount = 0;
+
+        loveCountEl.textContent = '0';
+        meterFill.style.width = '0%';
+        rankPill.textContent = `${RANKS[0].label} • Hug at 100`;
+        comboBadge.classList.remove('visible');
+        hideGirlSpeech();
+        boySpeech.classList.remove('show');
+        boyBlushPersistent.setAttribute('opacity', '0');
+
+        setGirlPose(null);
+        clearBoyHitState();
+        tapPrompt.classList.remove('hidden');
       });
     })();
   </script>
