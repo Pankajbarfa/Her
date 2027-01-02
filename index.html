@@ -948,6 +948,28 @@
             stroke-linecap="round" />
         </g>
 
+        <!-- Cartoon Dizzy Hearts Orbiting Boy's Slammed Head -->
+        <g id="fx-dizzy-hearts" style="display:none; pointer-events:none;">
+          <ellipse cx="722" cy="316" rx="46" ry="13" fill="none" stroke="#ff8fab" stroke-width="2"
+            stroke-dasharray="5 6" opacity="0.7" />
+          <g id="dizzy-heart-0">
+            <path d="M 0 -4 C -4 -10 -12 -4 -7 3 L 0 10 L 7 3 C 12 -4 4 -10 0 -4 Z" fill="#ff3366" stroke="#2b2429"
+              stroke-width="2" />
+          </g>
+          <g id="dizzy-heart-1">
+            <path d="M 0 -4 C -4 -10 -12 -4 -7 3 L 0 10 L 7 3 C 12 -4 4 -10 0 -4 Z" fill="#ff85a1" stroke="#2b2429"
+              stroke-width="2" />
+          </g>
+          <g id="dizzy-heart-2">
+            <path d="M 0 -4 C -4 -10 -12 -4 -7 3 L 0 10 L 7 3 C 12 -4 4 -10 0 -4 Z" fill="#ff477e" stroke="#2b2429"
+              stroke-width="2" />
+          </g>
+          <g id="dizzy-heart-3">
+            <path d="M 0 -4 C -4 -10 -12 -4 -7 3 L 0 10 L 7 3 C 12 -4 4 -10 0 -4 Z" fill="#ffb3c6" stroke="#2b2429"
+              stroke-width="2" />
+          </g>
+        </g>
+
         <!-- Active Projectiles Container (for Shoot!) -->
         <g id="projectiles-layer"></g>
 
@@ -1036,6 +1058,13 @@
       const fxPunchLines = document.getElementById('fx-punch-lines');
       const fxKickRing = document.getElementById('fx-kick-ring');
       const fxSlamShockwave = document.getElementById('fx-slam-shockwave');
+      const fxDizzyHearts = document.getElementById('fx-dizzy-hearts');
+      const dizzyHearts = [
+        document.getElementById('dizzy-heart-0'),
+        document.getElementById('dizzy-heart-1'),
+        document.getElementById('dizzy-heart-2'),
+        document.getElementById('dizzy-heart-3')
+      ];
       const projectilesLayer = document.getElementById('projectiles-layer');
       const comicWordGroup = document.getElementById('comic-word-group');
       const comicWordText = document.getElementById('comic-word-text');
@@ -1055,6 +1084,7 @@
       let nextMilestone = 100;
       let hugCount = 0;
       let isCutscene = false;
+      let dizzyActive = false;
 
       let resetPoseTimer = null;
       let resetRecoilTimer = null;
@@ -1467,6 +1497,20 @@
           }
         }
 
+        if (dizzyActive) {
+          const t = performance.now() * 0.0055;
+          for (let i = 0; i < dizzyHearts.length; i++) {
+            const angle = t + (i * Math.PI) / 2;
+            const x = 722 + Math.cos(angle) * 46;
+            const y = 316 + Math.sin(angle) * 13;
+            const depth = (Math.sin(angle) + 1) * 0.5;
+            const scale = 0.72 + depth * 0.46;
+            const tilt = Math.cos(angle) * 14;
+            dizzyHearts[i].setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${scale.toFixed(2)})`);
+            dizzyHearts[i].setAttribute('opacity', (0.78 + depth * 0.22).toFixed(2));
+          }
+        }
+
         requestAnimationFrame(tickParticles);
       }
       requestAnimationFrame(tickParticles);
@@ -1742,19 +1786,24 @@
           playMilestoneSound('slam');
           spawnImpactParticles(610, 345, 'SLAM!! 💥', { hearts: 10, sparks: 14 });
 
+          dizzyActive = true;
+          fxDizzyHearts.style.display = 'inline';
+
           showGirlSpeech("Hmph!! Don't stare! 😳");
           boySpeechText.textContent = 'Worth it... 💘';
         }, 2280);
 
-        // Beat 4 (3550ms): Recover and continue game toward next 100 points!
+        // Beat 4 (3900ms): Recover and continue game toward next 100 points!
         scheduleCutscene(() => {
           isCutscene = false;
+          dizzyActive = false;
+          fxDizzyHearts.style.display = 'none';
           hideGirlSpeech();
           boySpeech.classList.remove('show');
           setGirlPose(null);
           clearBoyHitState();
           meterFill.style.width = `${lovePoints % 100}%`;
-        }, 3550);
+        }, 3900);
       }
 
       function applyImpact(move) {
@@ -1916,6 +1965,8 @@
 
         started = false;
         isCutscene = false;
+        dizzyActive = false;
+        fxDizzyHearts.style.display = 'none';
         lovePoints = 0;
         hits = 0;
         combo = 0;
